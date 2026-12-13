@@ -1,0 +1,44 @@
+name: Sync Govt Exam Portals
+
+on:
+  schedule:
+    - cron: '30 1,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync portal notifications
+        run: node scripts/sync-portals.mjs
+
+      - name: Validate exam data
+        run: node scripts/validate.mjs
+
+      - name: Create or update Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'chore(data): sync latest govt exam notifications'
+          title: 'chore(data): sync latest govt exam notifications'
+          body: |
+            Automated sync of latest government exam notifications into `data/exams/pending/`.
+            Please review and confirm `apply_end` and other details before promoting to `data/exams/`.
+          branch: chore/sync-portals
+          delete-branch: true
+          add-paths: data/exams/pending/*.json

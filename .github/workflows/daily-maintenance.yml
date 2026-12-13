@@ -1,0 +1,52 @@
+name: Daily Exam Maintenance
+
+on:
+  schedule:
+    - cron: '35 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  archive-and-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Archive expired exams and activate upcoming exams
+        run: node scripts/archive-expired.mjs
+
+      - name: Validate exam data
+        run: node scripts/validate.mjs
+
+      - name: Commit and push status updates
+        id: commit
+        run: |
+          if [ -n "$(git status --porcelain data/exams/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/exams/*.json
+            git commit -m "chore(data): archive expired and activate upcoming exams"
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
