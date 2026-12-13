@@ -656,6 +656,21 @@ import presets from '../../data/presets.json';
       runProcessing();
     });
 
+    const initialPresetParam = new URLSearchParams(window.location.search)
+      .get('preset')
+      ?.trim()
+      .toLowerCase();
+    if (initialPresetParam) {
+      const matchedPreset =
+        presets.find((p) => p.id.toLowerCase() === initialPresetParam) ||
+        presets.find((p) => p.id.toLowerCase() === `${initialPresetParam}-photo`) ||
+        presets.find((p) => p.exam.toLowerCase() === initialPresetParam);
+      if (matchedPreset) {
+        presetSelect.value = matchedPreset.id;
+        updateUiVisibility();
+      }
+    }
+
     for (const el of [customWidth, customHeight, customMinKb, customMaxKb]) {
       el.addEventListener('input', () => {
         updateUiVisibility();
