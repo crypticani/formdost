@@ -1,0 +1,26 @@
+{
+  "id": "indian-coast-guard-chargeman-general-central-service-gr-12-13",
+  "title": "Indian Coast Guard — Chargeman, (General Central Service, Group ‘B’, NonGazetted, Nonministerial)",
+  "conducting_body": "Indian Coast Guard",
+  "category": "PSU",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "As per official notification",
+  "age_limit": {
+    "min": 18,
+    "max": 35,
+    "cutoff_date": "2026-12-13"
+  },
+  "dates": {
+    "notification": "2026-12-13",
+    "apply_start": "2026-12-13",
+    "apply_end": "TBA",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://indiancoastguard.gov.in/sites/default/files/Chargeman%20Eng.pdf",
+    "apply_online": "https://indiancoastguard.gov.in/sites/default/files/Chargeman%20Eng.pdf",
+    "official_portal": "https://ncs.gov.in/"
+  },
+  "status": "active"
+}

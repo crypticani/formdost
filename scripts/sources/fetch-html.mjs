@@ -4,6 +4,7 @@ const BROWSER_USER_AGENT =
 export const DEFAULT_TIMEOUT_MS = 15000;
 
 const NOISE_PATTERN = /terms|privacy|disclaimer|sitemap|contact|about|login|home|archive/i;
+const ACTION_LINK_PATTERN = /apply now|open in a new window|click here|view details|download/i;
 
 export async function fetchHtml(url, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const response = await fetch(url, {
@@ -27,6 +28,7 @@ export function isNoiseNotice(title, url = '') {
   if (!cleanTitle || cleanTitle.length < 8) return true;
   if (/^https?:\/\//i.test(cleanTitle)) return true;
   if (NOISE_PATTERN.test(cleanTitle)) return true;
+  if (ACTION_LINK_PATTERN.test(cleanTitle)) return true;
 
   if (url) {
     try {
@@ -42,6 +44,7 @@ export function isNoiseNotice(title, url = '') {
 
 function cleanSlugPart(text) {
   return (text || '')
+    .replace(/^\d+[\s.-]*/, '')
     .replace(/https?:\/\/\S+/gi, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -49,10 +52,12 @@ function cleanSlugPart(text) {
 }
 
 export function slugifyTitle(org, title, date) {
-  if (isNoiseNotice(title)) return '';
+  const cleanedOrg = (org || '').replace(/^\d+[\s.-]*/, '').trim();
+  const cleanedTitle = (title || '').replace(/^\d+[\s.-]*/, '').trim();
+  if (isNoiseNotice(cleanedTitle)) return '';
 
-  const orgPart = cleanSlugPart(org).slice(0, 20).replace(/-+$/g, '');
-  const titlePart = cleanSlugPart(title).slice(0, 36).replace(/-+$/g, '');
+  const orgPart = cleanSlugPart(cleanedOrg).slice(0, 20).replace(/-+$/g, '');
+  const titlePart = cleanSlugPart(cleanedTitle).slice(0, 36).replace(/-+$/g, '');
   const datePart = cleanSlugPart(date);
 
   if (!titlePart) return '';

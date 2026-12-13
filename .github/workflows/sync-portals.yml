@@ -27,6 +27,8 @@ jobs:
 
       - name: Sync portal notifications
         id: sync
+        env:
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
         run: node scripts/sync-portals.mjs
 
       - name: Validate exam data

@@ -15,35 +15,39 @@ export async function scrape(todayIst) {
     const cells = $(row).find('td');
     if (cells.length === 0) return;
 
-    const cellTexts = cells
+    const rawCols = cells
       .map((__, td) => $(td).text().replace(/\s+/g, ' ').trim())
-      .get()
-      .filter((txt) => txt && !/^https?:\/\//i.test(txt));
+      .get();
+
+    // Skip leading serial number column (cols[0]) when it is just digits/punctuation
+    const cols = rawCols.length > 1 && /^\d+[\s.-]*$/.test(rawCols[0])
+      ? rawCols.slice(1)
+      : rawCols;
+
+    const cleanCols = cols.filter((txt) => txt && !/^https?:\/\//i.test(txt));
 
     const anchor = $(row).find('a[href]').first();
     const anchorText = anchor.text().replace(/\s+/g, ' ').trim();
     const cleanAnchorText = /^https?:\/\//i.test(anchorText) ? '' : anchorText;
 
-    const orgText = cellTexts.length >= 2 ? cellTexts[0] : 'NCS';
-    const postTitle =
-      (cellTexts.length >= 2 ? cellTexts[1] : cleanAnchorText || cellTexts[0] || '').trim();
-
-    if (!postTitle) return;
+    const orgText = cleanCols[0] || 'NCS';
+    const positionText = cleanCols[1] || cleanAnchorText || '';
 
     const link = resolveUrl(anchor.attr('href'), portalUrl);
-    if (isNoiseNotice(postTitle, link)) return;
+    const fullTitle =
+      positionText && !positionText.toLowerCase().includes(orgText.toLowerCase())
+        ? `${orgText} — ${positionText}`
+        : positionText || orgText;
+
+    if (isNoiseNotice(fullTitle, link)) return;
 
     const rowText = $(row).text().replace(/\s+/g, ' ').trim();
     const parsedDate = parseDateCandidate(rowText);
-    const fullTitle =
-      orgText && orgText !== 'NCS' && !postTitle.toLowerCase().includes(orgText.toLowerCase())
-        ? `${orgText} — ${postTitle}`
-        : postTitle;
 
     items.push({
       source: 'ncs',
       org: orgText,
-      slugTitle: postTitle,
+      slugTitle: positionText || orgText,
       title: fullTitle,
       conducting_body: orgText !== 'NCS' ? orgText : 'National Career Service (NCS) / Central & PSU',
       category: inferCategory(fullTitle, 'PSU'),

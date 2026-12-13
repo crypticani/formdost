@@ -1,1 +1,178 @@
-{}
+{
+  "hashes": {
+    "edc017e594a279379369b33d60c0b7ea73693c28a33562355362007ebbc6ff47": {
+      "source": "ncs",
+      "title": "1 — Indian Coast Guard (Ministry of Defence)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796982209569.pdf?sv=2023-11-03&spr=https&st=2026-12-11T09%3A38%3A29Z&se=2028-12-11T09%3A43%3A29Z&sr=b&sp=r&sig=ejo8stKVJR%2FU2X2ZllRxJSb4vSuhKxK5CBUCmeIoJxs%3D",
+      "synced_at": "2026-12-13"
+    },
+    "a259b9b1802f548bbc67132d51fcee5ce94c1dfb7beddc4c2f70d2aca846bd22": {
+      "source": "ncs",
+      "title": "2 — Indian Coast Guard (Ministry of Defence)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796982146196.pdf?sv=2023-11-03&spr=https&st=2026-12-11T09%3A37%3A26Z&se=2028-12-11T09%3A42%3A26Z&sr=b&sp=r&sig=%2FYxH24QumuAPWuDy1of0R22P11fn%2FAxDIkJEMPT4uxM%3D",
+      "synced_at": "2026-12-13"
+    },
+    "92e0f9e4866dfbd2bf616d662b1501a1d724859a9a1979bd7786190a8564843b": {
+      "source": "ncs",
+      "title": "3 — National Library, Kolkata (Ministry of Culture)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796982052469.pdf?sv=2023-11-03&spr=https&st=2026-12-11T09%3A35%3A52Z&se=2028-12-11T09%3A40%3A52Z&sr=b&sp=r&sig=jIRPAb1U4yHB7UVY64xV17o5EabuBZ1eG26ddXDoFRw%3D",
+      "synced_at": "2026-12-13"
+    },
+    "cd7772c03c3a956b1b1168d26e3c1523eb75b52c8e9001b9bbd25b9f4b46f866": {
+      "source": "ncs",
+      "title": "4 — Union Public Service Commission (UPSC)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796272959763.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A37%3A39Z&se=2028-12-03T04%3A42%3A39Z&sr=b&sp=r&sig=OnKCozQhXGHXA8jYTIc%2FfZgI0GYCLq%2BRzELrZxIMxJM%3D",
+      "synced_at": "2026-12-13"
+    },
+    "a04d588a4d97c48406b41b0691c36927b8ec3944c208430230bb576ad23ce184": {
+      "source": "ncs",
+      "title": "5 — The National Small Industries Corporation Limited (NSIC)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796273398221.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A44%3A58Z&se=2028-12-03T04%3A49%3A58Z&sr=b&sp=r&sig=eKXjSv%2Bd6G4dmeRFwi2dgRmhrQhDdPtmESp9NgjCkfc%3D",
+      "synced_at": "2026-12-13"
+    },
+    "12c06377d4c8f338ca04a63480b92eae7e1ef5e5a6fde164d8f299b110870e94": {
+      "source": "ncs",
+      "title": "6 — The National Small Industries Corporation Limited (NSIC)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796273258509.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A42%3A38Z&se=2028-12-03T04%3A47%3A38Z&sr=b&sp=r&sig=AU7b%2FNhZy0C2KGupJV15vUYBdZCf5dv1d%2FIUuwzAfbI%3D",
+      "synced_at": "2026-12-13"
+    },
+    "c9043f95d210cdbc12bb634c645c12bdf62fc193e5e4b3f602e73c8305ef3166": {
+      "source": "ncs",
+      "title": "7 — Armed Forces Tribunal, Principal Bench, New Delhi",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796277959313.pdf?sv=2023-11-03&spr=https&st=2026-12-03T06%3A00%3A59Z&se=2028-12-03T06%3A05%3A59Z&sr=b&sp=r&sig=tUeVIN2U%2FcqLR6JoF50%2FktSpJMNkWIcCHgoc1daKKEE%3D",
+      "synced_at": "2026-12-13"
+    },
+    "5e1768687443f018f3ddd997665e46831e402dc2a9345e4afe5677727f1b82c0": {
+      "source": "ncs",
+      "title": "8 — Agricultural Scientists Recruitment Board (ASRB), ICAR",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796107449033.pdf?sv=2023-11-03&spr=https&st=2026-12-01T06%3A39%3A09Z&se=2028-12-01T06%3A44%3A09Z&sr=b&sp=r&sig=BLGsQVT15IBmD9%2BXb%2BNptFkmLjd4%2BRTgZXW7Hql4d30%3D",
+      "synced_at": "2026-12-13"
+    },
+    "0e2c50ffa3064ae540d0c664dc9a40cdcd495ba123329c9e516e5ebf0d241f02": {
+      "source": "ncs",
+      "title": "9 — Atomic Energy Education Society (AEES)",
+      "pdf_url": "https://ncs.gov.in/latest-update",
+      "synced_at": "2026-12-13"
+    },
+    "1e8062aa8aa28aece227877b655b9954cff02d14d334b41c351c9ea8061b49c9": {
+      "source": "ncs",
+      "title": "10 — Indian Coast Guard",
+      "pdf_url": "https://indiancoastguard.gov.in/sites/default/files/Chargeman%20Eng.pdf",
+      "synced_at": "2026-12-13"
+    },
+    "1e30bb94efe4001dcd9dbc1d821512869541955b6fc878a91b0022a9d0da4859": {
+      "source": "upsc",
+      "title": "Apply Now open_in_new",
+      "pdf_url": "https://upsc.gov.in/advertisements/",
+      "synced_at": "2026-12-13"
+    },
+    "15a9757b67ec2ba3bc7862728203b22b1ed7921b9e34dd6f38be34e004fae74d": {
+      "source": "upsc",
+      "title": "Combined Defence Services Examination (I), 2027",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "8d0a0f21d73ca577b9462dfac414927dd8fadd1a1da18453de1e9dcaefbea4b2": {
+      "source": "upsc",
+      "title": "National Defence Academy and Naval Academy Examination (I), 2027",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "888780447b886da74850dafd75a201f978449781208fc04308ddb7d405c2c8aa": {
+      "source": "upsc",
+      "title": "CISF AC(EXE) LDCE-2027",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "bdfe20e3d895ecbcaaf4e38424bb163cf16189be1533b8ae9bef64b6853ebf61": {
+      "source": "upsc",
+      "title": "Indian Forest Service (Main) Examination, 2026",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "2e735d32dbb1f1b5b95dfcd13c3aeb555dc8cca5afbf7f310fed5fbfcef20c6e": {
+      "source": "upsc",
+      "title": "Combined Section Officers (Grade-‘B’) LDCE – 2026 and Combined Stenographers (Grade – ‘B’ – Grade – ‘I’) LDCE – 2022, 2023 and 2024",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "63f8bf0daa8088ec53965f3f3eb4302d554fea53f7bbeed62403e86f791e268d": {
+      "source": "upsc",
+      "title": "Engineering Services (Preliminary) Examination, 2027",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "2c5819599db1da0196ae1d475371967a140e0be8bbba05770d00fba28250a653": {
+      "source": "upsc",
+      "title": "Combined Geo-Scientist (Preliminary) Examination, 2027",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "c5a56daa71a3096a2177665ae6fa3d77c53f74c468ad0de7c741a6ddd2f61892": {
+      "source": "upsc",
+      "title": "Civil Services (Main) Examination, 2026",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    },
+    "eb1e341eb2016e5f7d9beb090404acb28cdcd3c3c9c29e17ba0fa558bb99a06c": {
+      "source": "ncs",
+      "title": "Indian Coast Guard (Ministry of Defence) — Assistant Commandant - General Duty and Technical (Permanent Appointment) for 2028 Course (CGCAT-2028)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796982209569.pdf?sv=2023-11-03&spr=https&st=2026-12-11T09%3A38%3A29Z&se=2028-12-11T09%3A43%3A29Z&sr=b&sp=r&sig=ejo8stKVJR%2FU2X2ZllRxJSb4vSuhKxK5CBUCmeIoJxs%3D",
+      "synced_at": "2026-12-13"
+    },
+    "e84d0bf040c5c91fb013e8cfe7b93ff9c8dcbea8617aedbaa049817cdcf403b4": {
+      "source": "ncs",
+      "title": "National Library, Kolkata (Ministry of Culture) — Principal Library and Information Officer (PLIO) on Deputation (Including Short-Term Contract)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796982052469.pdf?sv=2023-11-03&spr=https&st=2026-12-11T09%3A35%3A52Z&se=2028-12-11T09%3A40%3A52Z&sr=b&sp=r&sig=jIRPAb1U4yHB7UVY64xV17o5EabuBZ1eG26ddXDoFRw%3D",
+      "synced_at": "2026-12-13"
+    },
+    "8c488daf3f85c82daffe1946026c3f65d1718f2b8479c4b6724b986d94909cd4": {
+      "source": "ncs",
+      "title": "Union Public Service Commission (UPSC) — Specialist Grade-III (Microbiology or Bacteriology) and Specialist Grade-II (Radio-diagnosis)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796272959763.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A37%3A39Z&se=2028-12-03T04%3A42%3A39Z&sr=b&sp=r&sig=OnKCozQhXGHXA8jYTIc%2FfZgI0GYCLq%2BRzELrZxIMxJM%3D",
+      "synced_at": "2026-12-13"
+    },
+    "35fad6c636e0f871abc10406f8e8d1f8ddb154ed3cbc3278bf84c94f7d2745c5": {
+      "source": "ncs",
+      "title": "The National Small Industries Corporation Limited (NSIC) — Chief General Manager, Deputy General Manager, Chief Manager, Manager, Deputy Manager and Assistant Manager",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796273398221.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A44%3A58Z&se=2028-12-03T04%3A49%3A58Z&sr=b&sp=r&sig=eKXjSv%2Bd6G4dmeRFwi2dgRmhrQhDdPtmESp9NgjCkfc%3D",
+      "synced_at": "2026-12-13"
+    },
+    "5767684d11d40ff473447f0fe0a2d287bf59b6b113148a475b0ed0275cf6d533": {
+      "source": "ncs",
+      "title": "The National Small Industries Corporation Limited (NSIC) — General Manager, Deputy General Manager, Chief Manager, Deputy Manager and Assistant Manager",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796273258509.pdf?sv=2023-11-03&spr=https&st=2026-12-03T04%3A42%3A38Z&se=2028-12-03T04%3A47%3A38Z&sr=b&sp=r&sig=AU7b%2FNhZy0C2KGupJV15vUYBdZCf5dv1d%2FIUuwzAfbI%3D",
+      "synced_at": "2026-12-13"
+    },
+    "b24d20c4645edcf1ce32e75cffe1e61dd6f2584bb57f181f4598bc6a91ec985d": {
+      "source": "ncs",
+      "title": "Armed Forces Tribunal, Principal Bench, New Delhi — Financial Adviser and Chief Accounts Officer, Deputy Controller of Accounts, Private Secretary, Tribunal Master/Stenographer Grade-I, Accounts Officer and Junior Accounts Officer",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796277959313.pdf?sv=2023-11-03&spr=https&st=2026-12-03T06%3A00%3A59Z&se=2028-12-03T06%3A05%3A59Z&sr=b&sp=r&sig=tUeVIN2U%2FcqLR6JoF50%2FktSpJMNkWIcCHgoc1daKKEE%3D",
+      "synced_at": "2026-12-13"
+    },
+    "53a87e583c42bdd2adef714fde582b511f2417ec0401f48696aa860787bf1d83": {
+      "source": "ncs",
+      "title": "Agricultural Scientists Recruitment Board (ASRB), ICAR — Technical Assistant (T-3) & Senior Technical Assistant (T-4)",
+      "pdf_url": "https://ncsdocsstorageb.blob.core.windows.net/ncsdocsstorage/common%2Fwhatsnew%2Fnewsletter_1796107449033.pdf?sv=2023-11-03&spr=https&st=2026-12-01T06%3A39%3A09Z&se=2028-12-01T06%3A44%3A09Z&sr=b&sp=r&sig=BLGsQVT15IBmD9%2BXb%2BNptFkmLjd4%2BRTgZXW7Hql4d30%3D",
+      "synced_at": "2026-12-13"
+    },
+    "89915a96bee6db9a38cfa213dbf4cfae6f016681d800c38dfa655c1033eb7c66": {
+      "source": "ncs",
+      "title": "Atomic Energy Education Society (AEES) — Principal, Vice-Principal, Post Graduate Teacher (PGT) – English, Post Graduate Teacher (PGT) – Mathematics, Post Graduate Teacher (PGT) – Biology, Post Graduate Teacher (PGT) – Chemistry, Post Graduate Teacher (PGT) – Physics, Post Graduate Teacher (PGT) – Computer Science, Post Graduate Teacher (PGT) – Commerce, Post Graduate Teacher (PGT) – Economics, Post Graduate Teacher (PGT) – History, Trained Graduate Teacher (TGT) – English, Trained Graduate Teacher (TGT) – Social Studies, Trained Graduate Teacher (TGT) – Hindi-Sanskrit, Trained Graduate Teacher (TGT) – Mathematics-Physics, Trained Graduate Teacher (TGT) – Chemistry-Biology, Trained Graduate Teacher (TGT) – Computer Science, Trained Graduate Teacher (TGT) – P&HE (Male), Trained Graduate Teacher (TGT) – P&HE (Female), Trained Graduate Teacher (TGT) – Art Education, Trained Graduate Teacher (TGT) – Marathi, Librarian, Primary Teacher (PRT), Primary Teacher (PRT) – Music, Balvatika Teacher",
+      "pdf_url": "https://ncs.gov.in/latest-update",
+      "synced_at": "2026-12-13"
+    },
+    "bb846eb8703574df7a3f04bce35a018777b5d019eb84e19c5c28d23a3e4d2e23": {
+      "source": "ncs",
+      "title": "Indian Coast Guard — Chargeman, (General Central Service, Group ‘B’, NonGazetted, Nonministerial)",
+      "pdf_url": "https://indiancoastguard.gov.in/sites/default/files/Chargeman%20Eng.pdf",
+      "synced_at": "2026-12-13"
+    },
+    "7a9db4e101ca41aad9afceabcceda681245ee6298234f9ae8563004d6190b8d5": {
+      "source": "upsc",
+      "title": "Combined Defence Services Examination (II), 2026",
+      "pdf_url": "https://upsc.gov.in/examinations/active-exams",
+      "synced_at": "2026-12-13"
+    }
+  }
+}

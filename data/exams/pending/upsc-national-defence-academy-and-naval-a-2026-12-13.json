@@ -1,0 +1,26 @@
+{
+  "id": "upsc-national-defence-academy-and-naval-a-2026-12-13",
+  "title": "National Defence Academy and Naval Academy Examination (I), 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "UPSC",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "As per official notification",
+  "age_limit": {
+    "min": 18,
+    "max": 35,
+    "cutoff_date": "2026-12-13"
+  },
+  "dates": {
+    "notification": "2026-12-13",
+    "apply_start": "2026-12-13",
+    "apply_end": "TBA",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/examinations/active-exams",
+    "apply_online": "https://upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "status": "active"
+}

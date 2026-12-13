@@ -1,0 +1,26 @@
+{
+  "id": "9-atomic-energy-education-society-aees-2026-12-13",
+  "title": "9 — Atomic Energy Education Society (AEES)",
+  "conducting_body": "9",
+  "category": "PSU",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "As per official notification",
+  "age_limit": {
+    "min": 18,
+    "max": 35,
+    "cutoff_date": "2026-12-13"
+  },
+  "dates": {
+    "notification": "2026-12-13",
+    "apply_start": "2026-12-13",
+    "apply_end": "TBA",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://ncs.gov.in/latest-update",
+    "apply_online": "https://aees.onlineregistrationforms.com/",
+    "official_portal": "https://ncs.gov.in/"
+  },
+  "status": "active"
+}
