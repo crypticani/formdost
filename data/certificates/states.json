@@ -1,0 +1,298 @@
+{
+  "default_checklists": {
+    "domicile": {
+      "title": "Domicile / Residence Certificate",
+      "validity": "Generally permanent once issued (unless state rules require renewal after marriage/relocation).",
+      "documents": [
+        "Aadhaar Card / Voter ID / Passport",
+        "Ration Card, Electricity/Water Bill, or Rent Agreement (proof of continuous residence)",
+        "School Leaving / Bonafide Certificate or Birth Certificate",
+        "Self-declaration / Affidavit (as per state portal format)"
+      ]
+    },
+    "caste": {
+      "title": "Caste Certificate (State & Central OBC/SC/ST)",
+      "validity": "SC/ST certificates are permanent. Central OBC-NCL requires a current financial year Non-Creamy Layer certificate.",
+      "documents": [
+        "Aadhaar Card & Passport-size Photograph",
+        "Parent's or blood relative's Caste Certificate / Land revenue record (Khatauni/Khasra)",
+        "Proof of residence / Ration Card",
+        "For Central OBC-NCL: Family Income Proof of last 3 financial years (ITR / Salary Slip / Form 16)"
+      ]
+    },
+    "income": {
+      "title": "Income Certificate",
+      "validity": "Typically valid for 1 Financial Year (1 April – 31 March) or 6–12 months depending on state rules.",
+      "documents": [
+        "Aadhaar Card & Ration Card",
+        "Salary Slip / Form 16 / ITR (for salaried) or Tehsildar/Patwari report (for agricultural/self-employed)",
+        "Bank Passbook copy (last 6 months)",
+        "Self-declaration of family annual income"
+      ]
+    },
+    "ews": {
+      "title": "EWS (Economically Weaker Section) Certificate",
+      "validity": "Valid for 1 Financial Year (check exam notification for exact cutoff financial year).",
+      "documents": [
+        "Aadhaar Card & Passport-size Photograph",
+        "Valid Income Certificate (gross annual family income below ₹8 Lakh)",
+        "Land / Property / Residential flat asset declaration (below Central EWS limits)",
+        "Caste / Category self-declaration confirming non-SC/ST/OBC status"
+      ]
+    }
+  },
+  "states": [
+    {
+      "code": "AN",
+      "name": "Andaman and Nicobar Islands",
+      "type": "UT",
+      "portal_name": "e-District Andaman & Nicobar",
+      "portal_url": "https://edistrict.andaman.gov.in/"
+    },
+    {
+      "code": "AP",
+      "name": "Andhra Pradesh",
+      "type": "State",
+      "portal_name": "AP MeeSeva / Grama Ward Sachivalayam",
+      "portal_url": "https://ap.meeseva.gov.in/"
+    },
+    {
+      "code": "AR",
+      "name": "Arunachal Pradesh",
+      "type": "State",
+      "portal_name": "ServicePlus Arunachal Pradesh",
+      "portal_url": "https://eservice.arunachal.gov.in/"
+    },
+    {
+      "code": "AS",
+      "name": "Assam",
+      "type": "State",
+      "portal_name": "Sewa Setu / e-District Assam",
+      "portal_url": "https://sewasetu.assam.gov.in/"
+    },
+    {
+      "code": "BR",
+      "name": "Bihar",
+      "type": "State",
+      "portal_name": "RTPS Bihar (ServicePlus)",
+      "portal_url": "https://serviceonline.bihar.gov.in/"
+    },
+    {
+      "code": "CH",
+      "name": "Chandigarh",
+      "type": "UT",
+      "portal_name": "e-Sampark / ServicePlus Chandigarh",
+      "portal_url": "https://serviceonline.gov.in/"
+    },
+    {
+      "code": "CG",
+      "name": "Chhattisgarh",
+      "type": "State",
+      "portal_name": "e-District Chhattisgarh",
+      "portal_url": "https://edistrict.cgstate.gov.in/"
+    },
+    {
+      "code": "DN",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "UT",
+      "portal_name": "e-District DNH & DD",
+      "portal_url": "https://dnh.gov.in/"
+    },
+    {
+      "code": "DL",
+      "name": "Delhi (NCT)",
+      "type": "UT",
+      "portal_name": "e-District Delhi",
+      "portal_url": "https://edistrict.delhigovt.nic.in/"
+    },
+    {
+      "code": "GA",
+      "name": "Goa",
+      "type": "State",
+      "portal_name": "Goa Online",
+      "portal_url": "https://goaonline.gov.in/"
+    },
+    {
+      "code": "GJ",
+      "name": "Gujarat",
+      "type": "State",
+      "portal_name": "Digital Gujarat",
+      "portal_url": "https://www.digitalgujarat.gov.in/"
+    },
+    {
+      "code": "HR",
+      "name": "Haryana",
+      "type": "State",
+      "portal_name": "Antyodaya-SARAL Haryana",
+      "portal_url": "https://saralharyana.gov.in/"
+    },
+    {
+      "code": "HP",
+      "name": "Himachal Pradesh",
+      "type": "State",
+      "portal_name": "e-District Himachal Pradesh",
+      "portal_url": "https://edistrict.hp.gov.in/"
+    },
+    {
+      "code": "JK",
+      "name": "Jammu and Kashmir",
+      "type": "UT",
+      "portal_name": "Jan Sugam (ServicePlus J&K)",
+      "portal_url": "https://jansugam.jk.gov.in/"
+    },
+    {
+      "code": "JH",
+      "name": "Jharkhand",
+      "type": "State",
+      "portal_name": "Jharsewa (e-District Jharkhand)",
+      "portal_url": "https://jharsewa.jharkhand.gov.in/"
+    },
+    {
+      "code": "KA",
+      "name": "Karnataka",
+      "type": "State",
+      "portal_name": "Seva Sindhu / Nadakacheri",
+      "portal_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "code": "KL",
+      "name": "Kerala",
+      "type": "State",
+      "portal_name": "e-District Kerala",
+      "portal_url": "https://edistrict.kerala.gov.in/"
+    },
+    {
+      "code": "LA",
+      "name": "Ladakh",
+      "type": "UT",
+      "portal_name": "ServicePlus Ladakh",
+      "portal_url": "https://serviceonline.gov.in/"
+    },
+    {
+      "code": "LD",
+      "name": "Lakshadweep",
+      "type": "UT",
+      "portal_name": "e-District Lakshadweep",
+      "portal_url": "https://edistrict.lakshadweep.gov.in/"
+    },
+    {
+      "code": "MP",
+      "name": "Madhya Pradesh",
+      "type": "State",
+      "portal_name": "MP e-District",
+      "portal_url": "https://mpedistrict.gov.in/"
+    },
+    {
+      "code": "MH",
+      "name": "Maharashtra",
+      "type": "State",
+      "portal_name": "Aaple Sarkar Maharashtra",
+      "portal_url": "https://aaplesarkar.mahaonline.gov.in/"
+    },
+    {
+      "code": "MN",
+      "name": "Manipur",
+      "type": "State",
+      "portal_name": "e-District Manipur",
+      "portal_url": "https://edistrictmanipur.gov.in/"
+    },
+    {
+      "code": "ML",
+      "name": "Meghalaya",
+      "type": "State",
+      "portal_name": "e-District Meghalaya",
+      "portal_url": "https://megedistrict.gov.in/"
+    },
+    {
+      "code": "MZ",
+      "name": "Mizoram",
+      "type": "State",
+      "portal_name": "e-District Mizoram",
+      "portal_url": "https://edistrict.mizoram.gov.in/"
+    },
+    {
+      "code": "NL",
+      "name": "Nagaland",
+      "type": "State",
+      "portal_name": "e-District Nagaland",
+      "portal_url": "https://edistrict.nagaland.gov.in/"
+    },
+    {
+      "code": "OD",
+      "name": "Odisha",
+      "type": "State",
+      "portal_name": "e-District Odisha",
+      "portal_url": "https://edistrictodisha.gov.in/"
+    },
+    {
+      "code": "PY",
+      "name": "Puducherry",
+      "type": "UT",
+      "portal_name": "e-District Puducherry",
+      "portal_url": "https://edistrict.py.gov.in/"
+    },
+    {
+      "code": "PB",
+      "name": "Punjab",
+      "type": "State",
+      "portal_name": "e-Sewa Punjab",
+      "portal_url": "https://esewa.punjab.gov.in/"
+    },
+    {
+      "code": "RJ",
+      "name": "Rajasthan",
+      "type": "State",
+      "portal_name": "e-Mitra Rajasthan",
+      "portal_url": "https://emitra.rajasthan.gov.in/"
+    },
+    {
+      "code": "SK",
+      "name": "Sikkim",
+      "type": "State",
+      "portal_name": "e-District Sikkim",
+      "portal_url": "https://edistrict.sikkim.gov.in/"
+    },
+    {
+      "code": "TN",
+      "name": "Tamil Nadu",
+      "type": "State",
+      "portal_name": "TN e-Sevai / e-District",
+      "portal_url": "https://www.tnesevai.tn.gov.in/"
+    },
+    {
+      "code": "TS",
+      "name": "Telangana",
+      "type": "State",
+      "portal_name": "Telangana MeeSeva",
+      "portal_url": "https://ts.meeseva.telangana.gov.in/"
+    },
+    {
+      "code": "TR",
+      "name": "Tripura",
+      "type": "State",
+      "portal_name": "e-District Tripura",
+      "portal_url": "https://edistrict.tripura.gov.in/"
+    },
+    {
+      "code": "UP",
+      "name": "Uttar Pradesh",
+      "type": "State",
+      "portal_name": "e-District Uttar Pradesh",
+      "portal_url": "https://edistrict.up.gov.in/"
+    },
+    {
+      "code": "UK",
+      "name": "Uttarakhand",
+      "type": "State",
+      "portal_name": "Apuni Sarkar Uttarakhand",
+      "portal_url": "https://eservices.uk.gov.in/"
+    },
+    {
+      "code": "WB",
+      "name": "West Bengal",
+      "type": "State",
+      "portal_name": "e-District West Bengal",
+      "portal_url": "https://edistrict.wb.gov.in/"
+    }
+  ]
+}

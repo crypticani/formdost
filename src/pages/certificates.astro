@@ -1,20 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import certData from '../../data/certificates/states.json';
+
+const { states, default_checklists } = certData;
+const checklistCards = [
+  default_checklists.domicile,
+  default_checklists.caste,
+  default_checklists.income,
+  default_checklists.ews,
+];
 ---
 
-<BaseLayout title="Certificates">
-  <section class="space-y-4">
+<BaseLayout
+  title="Certificates"
+  description="Official state e-District portals and document checklists for Domicile, Caste, Income, and EWS certificates."
+>
+  <section class="space-y-6">
     <div class="border-b border-slate-200 pb-4">
       <h1 class="text-xl font-semibold text-slate-900">Certificates</h1>
       <p class="mt-1 text-sm text-slate-600">
-        Document checklists and format specifications for exam applications.
+        Official State/UT e-District portals and document checklists for Domicile, Caste, Income, and EWS certificates.
       </p>
     </div>
 
-    <div class="border border-slate-200 rounded-md p-6 bg-white">
-      <p class="text-sm text-slate-600">
-        Certificate requirements and validity guidelines will be added here in the next phase.
-      </p>
+    <!-- State / UT Selector -->
+    <div class="border border-slate-200 rounded-md p-4 bg-slate-50 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="w-full sm:max-w-sm">
+        <label for="state-select" class="block text-xs font-medium text-slate-700 mb-1">
+          Select State or Union Territory
+        </label>
+        <select
+          id="state-select"
+          class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+        >
+          {
+            states.map((st) => (
+              <option value={st.code}>
+                {st.name} ({st.type})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="flex flex-col sm:items-end gap-1.5">
+        <div class="text-xs text-slate-600">
+          Official Portal: <span id="portal-name" class="font-semibold text-slate-900">{states[0].portal_name}</span>
+        </div>
+        <a
+          id="portal-link"
+          href={states[0].portal_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800"
+        >
+          Open Official Portal
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Card Checklist -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        checklistCards.map((card) => (
+          <article class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <h2 class="text-base font-semibold text-slate-900 border-b border-slate-200 pb-2">
+                {card.title}
+              </h2>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+                  Required Documents
+                </div>
+                <ul class="list-disc pl-4 space-y-1.5 text-sm text-slate-800">
+                  {card.documents.map((doc) => (
+                    <li>{doc}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 text-xs text-slate-600">
+              <span class="font-semibold text-slate-800">Validity: </span>
+              {card.validity}
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
+
+  <script define:vars={{ statesList: states }} is:inline>
+    window.__FORMDOST_STATES__ = statesList;
+  </script>
+
+  <script>
+    interface StateEntry {
+      code: string;
+      name: string;
+      type: string;
+      portal_name: string;
+      portal_url: string;
+    }
+
+    const states = (window as unknown as { __FORMDOST_STATES__: StateEntry[] })
+      .__FORMDOST_STATES__;
+
+    const stateSelect = document.getElementById('state-select') as HTMLSelectElement;
+    const portalName = document.getElementById('portal-name') as HTMLSpanElement;
+    const portalLink = document.getElementById('portal-link') as HTMLAnchorElement;
+
+    stateSelect.addEventListener('change', () => {
+      const selected = states.find((s) => s.code === stateSelect.value);
+      if (!selected) return;
+      portalName.textContent = selected.portal_name;
+      portalLink.href = selected.portal_url;
+    });
+  </script>
 </BaseLayout>

@@ -1,20 +1,259 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Exam {
+  id: string;
+  title: string;
+  conducting_body: string;
+  category: string;
+  state: string;
+  dates: {
+    notification: string;
+    apply_start: string;
+    apply_end: string;
+    exam_date: string;
+  };
+  links: {
+    apply_online: string;
+  };
+  status: 'active' | 'upcoming' | 'archived';
+}
+
+const examsDir = path.resolve(process.cwd(), 'data/exams');
+const examFiles = fs
+  .readdirSync(examsDir)
+  .filter((file) => file.endsWith('.json'))
+  .sort();
+
+const exams: Exam[] = examFiles.map((file) => {
+  const raw = fs.readFileSync(path.join(examsDir, file), 'utf-8');
+  return JSON.parse(raw) as Exam;
+});
+
+// Sort chronologically by application deadline
+exams.sort((a, b) => a.dates.apply_end.localeCompare(b.dates.apply_end));
+
+function formatDate(isoDate: string): string {
+  if (isoDate === 'TBA') return 'TBA';
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function getMonthKey(isoDate: string): string {
+  const [year, month] = isoDate.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, 1));
+  return date.toLocaleDateString('en-IN', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+const groupedByMonth: { monthLabel: string; items: Exam[] }[] = [];
+const monthMap = new Map<string, Exam[]>();
+
+for (const exam of exams) {
+  const key = getMonthKey(exam.dates.apply_end);
+  let bucket = monthMap.get(key);
+  if (!bucket) {
+    bucket = [];
+    monthMap.set(key, bucket);
+    groupedByMonth.push({ monthLabel: key, items: bucket });
+  }
+  bucket.push(exam);
+}
 ---
 
-<BaseLayout title="Calendar">
-  <section class="space-y-4">
+<BaseLayout
+  title="Calendar"
+  description="Chronological exam schedule with notification dates, application deadlines, exam dates, and .ics calendar export."
+>
+  <section class="space-y-6">
     <div class="border-b border-slate-200 pb-4">
       <h1 class="text-xl font-semibold text-slate-900">Calendar</h1>
       <p class="mt-1 text-sm text-slate-600">
-        Application deadlines, admit card releases, and exam dates.
+        Chronological timeline of application deadlines and exam dates. Export any exam to Google, Apple, or Outlook Calendar.
       </p>
     </div>
 
-    <div class="border border-slate-200 rounded-md p-6 bg-white">
-      <p class="text-sm text-slate-600">
-        Chronological exam schedule and deadline tracker will be added here in the next phase.
-      </p>
+    <div class="space-y-8">
+      {
+        groupedByMonth.map((group) => (
+          <div class="space-y-3">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1.5">
+              {group.monthLabel}
+            </h2>
+
+            <div class="space-y-3">
+              {group.items.map((exam) => (
+                <article class="border border-slate-200 rounded-md p-4 bg-white space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span class="inline-block px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 rounded">
+                          {exam.category}
+                        </span>
+                        <span class="inline-block px-2 py-0.5 text-xs text-slate-600 border border-slate-200 rounded">
+                          {exam.state}
+                        </span>
+                      </div>
+                      <h3 class="text-base font-semibold text-slate-900">
+                        {exam.title}
+                      </h3>
+                      <p class="text-xs text-slate-600 mt-0.5">
+                        {exam.conducting_body}
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="ics-btn shrink-0 inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100"
+                      data-id={exam.id}
+                      data-title={exam.title}
+                      data-body={exam.conducting_body}
+                      data-apply-end={exam.dates.apply_end}
+                      data-exam-date={exam.dates.exam_date}
+                      data-url={exam.links.apply_online}
+                    >
+                      Add to Calendar (.ics)
+                    </button>
+                  </div>
+
+                  <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-200 text-xs">
+                    <div>
+                      <dt class="text-slate-500">Notification</dt>
+                      <dd class="font-medium text-slate-900 mt-0.5">
+                        {formatDate(exam.dates.notification)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Apply Start</dt>
+                      <dd class="font-medium text-slate-900 mt-0.5">
+                        {formatDate(exam.dates.apply_start)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Apply Deadline</dt>
+                      <dd class="font-semibold text-slate-900 mt-0.5">
+                        {formatDate(exam.dates.apply_end)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Exam Date</dt>
+                      <dd class="font-medium text-slate-900 mt-0.5">
+                        {formatDate(exam.dates.exam_date)}
+                      </dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
+
+  <script>
+    function toIcsDate(isoDate: string): string {
+      return isoDate.replace(/-/g, '');
+    }
+
+    function nextDayIcsDate(isoDate: string): string {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const next = new Date(Date.UTC(y, m - 1, d + 1));
+      const yy = next.getUTCFullYear();
+      const mm = String(next.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(next.getUTCDate()).padStart(2, '0');
+      return `${yy}${mm}${dd}`;
+    }
+
+    function escapeIcsText(text: string): string {
+      return text
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\n/g, '\\n');
+    }
+
+    function buildIcsContent(params: {
+      id: string;
+      title: string;
+      body: string;
+      applyEnd: string;
+      examDate: string;
+      url: string;
+    }): string {
+      const stamp = new Date()
+        .toISOString()
+        .replace(/[-:]/g, '')
+        .replace(/\.\d{3}Z$/, 'Z');
+
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//FormDost//Exam Calendar//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        `UID:${params.id}-deadline@formdost`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${toIcsDate(params.applyEnd)}`,
+        `DTEND;VALUE=DATE:${nextDayIcsDate(params.applyEnd)}`,
+        `SUMMARY:${escapeIcsText(`Apply Deadline: ${params.title}`)}`,
+        `DESCRIPTION:${escapeIcsText(`Conducting Body: ${params.body}\nApply: ${params.url}`)}`,
+        `URL:${params.url}`,
+        'END:VEVENT',
+      ];
+
+      if (params.examDate && params.examDate !== 'TBA') {
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${params.id}-exam@formdost`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${toIcsDate(params.examDate)}`,
+          `DTEND;VALUE=DATE:${nextDayIcsDate(params.examDate)}`,
+          `SUMMARY:${escapeIcsText(`Exam Date: ${params.title}`)}`,
+          `DESCRIPTION:${escapeIcsText(`Conducting Body: ${params.body}`)}`,
+          `URL:${params.url}`,
+          'END:VEVENT',
+        );
+      }
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.ics-btn'));
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id || 'exam';
+        const ics = buildIcsContent({
+          id,
+          title: btn.dataset.title || 'Exam',
+          body: btn.dataset.body || '',
+          applyEnd: btn.dataset.applyEnd || '',
+          examDate: btn.dataset.examDate || 'TBA',
+          url: btn.dataset.url || '',
+        });
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${id}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
 </BaseLayout>
