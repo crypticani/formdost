@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
-import { fetchPortalHtml, parseDateCandidate, resolveUrl } from './lib.mjs';
+import { fetchHtml, isNoiseNotice } from './fetch-html.mjs';
+import { parseDateCandidate, resolveUrl } from './lib.mjs';
 
 export const name = 'Teaching (KVS & NVS)';
 
@@ -23,23 +24,25 @@ export async function scrape(todayIst) {
 
   for (const target of TEACHING_SOURCES) {
     try {
-      const html = await fetchPortalHtml(target.url);
+      const html = await fetchHtml(target.url);
       const $ = cheerio.load(html);
 
       $('table tr, .views-row, .view-content li, .announcement-list li').each((_, el) => {
         const anchor = $(el).find('a[href]').first();
         const rawTitle = (anchor.text() || $(el).text()).replace(/\s+/g, ' ').trim();
-        if (!rawTitle || rawTitle.length < 10) return;
-
         const href = anchor.attr('href');
         if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
 
         const link = resolveUrl(href, target.url);
+        if (isNoiseNotice(rawTitle, link)) return;
+
         const fullText = $(el).text().replace(/\s+/g, ' ').trim();
         const parsedDate = parseDateCandidate(fullText);
 
         items.push({
           source: target.source,
+          org: target.source,
+          slugTitle: rawTitle,
           title: rawTitle,
           conducting_body: target.body,
           category: 'Teaching',

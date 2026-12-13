@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PendingExamSchema } from './validate.mjs';
+import { isNoiseNotice, slugifyTitle } from './sources/fetch-html.mjs';
 import * as bpscSource from './sources/bpsc.mjs';
 import * as indiapostSource from './sources/indiapost.mjs';
 import * as ncsSource from './sources/ncs.mjs';
@@ -29,15 +30,6 @@ function getTodayIstDate() {
     month: '2-digit',
     day: '2-digit',
   }).format(new Date());
-}
-
-function slugify(text) {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 64)
-    .replace(/-+$/g, '');
 }
 
 function hashNotice(source, title, pdfUrl) {
@@ -121,12 +113,20 @@ async function syncPortals() {
     let portalAdded = 0;
 
     for (const entry of entries) {
+      if (isNoiseNotice(entry.title, entry.pdfUrl)) {
+        continue;
+      }
+
       const itemHash = hashNotice(entry.source, entry.title, entry.pdfUrl);
       if (history.hashes[itemHash]) {
         continue;
       }
 
-      const slug = slugify(entry.title);
+      const slug = slugifyTitle(
+        entry.org || entry.source,
+        entry.slugTitle || entry.title,
+        entry.notificationDate,
+      );
       if (!slug || existingSlugs.has(slug)) {
         continue;
       }
@@ -186,7 +186,9 @@ async function syncPortals() {
     });
   }
 
-  saveSyncHistory(history);
+  if (addedCount > 0) {
+    saveSyncHistory(history);
+  }
   writeGithubOutput(portalResults, addedCount);
 
   console.log(`Portal sync complete. Added ${addedCount} new pending notice(s).`);

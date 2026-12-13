@@ -8,29 +8,32 @@
  * 3. Register the adapter in `scripts/sync-portals.mjs`.
  */
 import * as cheerio from 'cheerio';
-import { fetchPortalHtml, parseDateCandidate, resolveUrl } from './lib.mjs';
+import { fetchHtml, isNoiseNotice } from './fetch-html.mjs';
+import { parseDateCandidate, resolveUrl } from './lib.mjs';
 
 export const name = 'BPSC';
 
 export async function scrape(todayIst) {
   const portalUrl = 'https://www.bpsc.bih.nic.in/';
-  const html = await fetchPortalHtml(portalUrl);
+  const html = await fetchHtml(portalUrl, 20000);
   const $ = cheerio.load(html);
   const items = [];
 
   $('table tr').each((_, row) => {
     const anchor = $(row).find('a[href]').first();
     const rawTitle = anchor.text().replace(/\s+/g, ' ').trim();
-    if (!rawTitle || rawTitle.length < 10) return;
-
     const href = anchor.attr('href');
     if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
 
     const link = resolveUrl(href, portalUrl);
+    if (isNoiseNotice(rawTitle, link)) return;
+
     const parsedDate = parseDateCandidate($(row).text());
 
     items.push({
       source: 'bpsc',
+      org: 'bpsc',
+      slugTitle: rawTitle,
       title: rawTitle,
       conducting_body: 'Bihar Public Service Commission (BPSC)',
       category: 'State PSC',
