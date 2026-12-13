@@ -1,0 +1,27 @@
+{
+  "id": "emrs-teaching",
+  "title": "EMRS Staff Selection Exam (ESSE) TGT, PGT & Hostel Warden 2027",
+  "conducting_body": "National Education Society for Tribal Students (NESTS)",
+  "category": "Teaching",
+  "state": "All India",
+  "vacancies": 4062,
+  "qualification": "Graduate / Post Graduate with B.Ed. & CTET",
+  "age_limit": {
+    "min": 21,
+    "max": 40,
+    "cutoff_date": "2027-03-01"
+  },
+  "dates": {
+    "notification": "2027-02-05",
+    "apply_start": "2027-02-10",
+    "apply_end": "2027-03-10",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://emrs.tribal.gov.in/site/notifications",
+    "apply_online": "https://emrs.tribal.gov.in/",
+    "official_portal": "https://tribal.nic.in/"
+  },
+  "tags": ["Graduate", "Post Graduate", "B.Ed", "CTET", "EMRS", "Teaching"],
+  "status": "upcoming"
+}

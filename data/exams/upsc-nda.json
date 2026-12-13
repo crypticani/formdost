@@ -1,0 +1,27 @@
+{
+  "id": "upsc-nda",
+  "title": "UPSC National Defence Academy & Naval Academy (NDA & NA I) 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "Defence",
+  "state": "All India",
+  "vacancies": 406,
+  "qualification": "12th Pass (10+2 Pattern) with Physics & Maths for Air Force/Navy",
+  "age_limit": {
+    "min": 16,
+    "max": 19,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2026-12-09",
+    "apply_start": "2026-12-09",
+    "apply_end": "2026-12-29",
+    "exam_date": "2027-04-11"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/sites/default/files/Notif-NDA-I-2027-Engl.pdf",
+    "apply_online": "https://upsconline.nic.in/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "tags": ["12th Pass", "Defence", "NDA", "UPSC", "Army", "Navy", "Air Force"],
+  "status": "active"
+}

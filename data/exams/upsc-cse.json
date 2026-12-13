@@ -1,0 +1,27 @@
+{
+  "id": "upsc-cse",
+  "title": "UPSC Civil Services Examination (CSE) & IFoS 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "UPSC",
+  "state": "All India",
+  "vacancies": 1105,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 32,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2027-01-22",
+    "apply_start": "2027-01-22",
+    "apply_end": "2027-02-11",
+    "exam_date": "2027-05-23"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/sites/default/files/Notif-CSE-2027-Engl.pdf",
+    "apply_online": "https://upsconline.nic.in/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "tags": ["Graduate", "IAS", "IPS", "IFS", "UPSC CSE"],
+  "status": "upcoming"
+}

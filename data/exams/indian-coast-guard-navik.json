@@ -1,0 +1,27 @@
+{
+  "id": "indian-coast-guard-navik",
+  "title": "Indian Coast Guard Navik (GD) & Yantrik CGEPT 02/2027",
+  "conducting_body": "Indian Coast Guard (ICG)",
+  "category": "Defence",
+  "state": "All India",
+  "vacancies": 320,
+  "qualification": "12th Pass with Maths & Physics (Navik GD) / Diploma (Yantrik)",
+  "age_limit": {
+    "min": 18,
+    "max": 22,
+    "cutoff_date": "2027-09-01"
+  },
+  "dates": {
+    "notification": "2027-01-10",
+    "apply_start": "2027-01-15",
+    "apply_end": "2027-02-05",
+    "exam_date": "2027-04-25"
+  },
+  "links": {
+    "official_notification_pdf": "https://indiancoastguard.gov.in/WriteReadData/Orders/CGEPT_02_2027.pdf",
+    "apply_online": "https://joinindiancoastguard.cdac.in/",
+    "official_portal": "https://indiancoastguard.gov.in/"
+  },
+  "tags": ["12th Pass", "Diploma", "Navik", "Yantrik", "Coast Guard", "Defence"],
+  "status": "upcoming"
+}

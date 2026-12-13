@@ -1,0 +1,27 @@
+{
+  "id": "ssc-mts",
+  "title": "SSC Multi-Tasking (Non-Technical) Staff & Havaldar 2027",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "category": "SSC",
+  "state": "All India",
+  "vacancies": 8326,
+  "qualification": "Matriculation (10th Pass) or equivalent",
+  "age_limit": {
+    "min": 18,
+    "max": 27,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2027-01-25",
+    "apply_start": "2027-01-25",
+    "apply_end": "2027-02-24",
+    "exam_date": "2027-05-10"
+  },
+  "links": {
+    "official_notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_MTS_2027.pdf",
+    "apply_online": "https://ssc.gov.in/login",
+    "official_portal": "https://ssc.gov.in/"
+  },
+  "tags": ["10th Pass", "Matriculation", "MTS", "Havaldar", "SSC"],
+  "status": "upcoming"
+}

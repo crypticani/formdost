@@ -34,9 +34,12 @@ const categoryEnum = z.enum([
   'Banking',
   'Railway',
   'Defence',
+  'Teaching',
+  'Engineering & GATE',
+  'Post Office',
+  'Secretariat & Parliament',
   'State PSC',
   'PSU',
-  'Teaching',
 ]);
 
 export const ExamSchema = z.object({
@@ -58,6 +61,7 @@ export const ExamSchema = z.object({
     exam_date: z.union([dateString, z.literal('TBA')]),
   }),
   links: linksSchema,
+  tags: z.array(z.string()).optional(),
   status: z.enum(['active', 'upcoming', 'archived']),
 });
 

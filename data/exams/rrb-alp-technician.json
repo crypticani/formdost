@@ -1,0 +1,27 @@
+{
+  "id": "rrb-alp-technician",
+  "title": "RRB Assistant Loco Pilot (ALP) & Technician 2026–27",
+  "conducting_body": "Railway Recruitment Boards (RRB)",
+  "category": "Railway",
+  "state": "All India",
+  "vacancies": 18799,
+  "qualification": "10th Pass with ITI / Diploma / Engineering Degree",
+  "age_limit": {
+    "min": 18,
+    "max": 33,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2026-12-08",
+    "apply_start": "2026-12-10",
+    "apply_end": "2027-01-10",
+    "exam_date": "2027-04-20"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.rrbapply.gov.in/assets/forms/CEN_07_2026_ALP_Tech.pdf",
+    "apply_online": "https://www.rrbapply.gov.in/",
+    "official_portal": "https://www.rrbcdg.gov.in/"
+  },
+  "tags": ["10th Pass", "ITI", "Diploma", "B.Tech", "ALP", "Railway"],
+  "status": "active"
+}

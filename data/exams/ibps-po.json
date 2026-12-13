@@ -1,0 +1,27 @@
+{
+  "id": "ibps-po",
+  "title": "IBPS Probationary Officers / Management Trainees (CRP PO/MT-XVI) 2026–27",
+  "conducting_body": "Institute of Banking Personnel Selection (IBPS)",
+  "category": "Banking",
+  "state": "All India",
+  "vacancies": 4455,
+  "qualification": "Graduate Degree in any discipline from a recognized University",
+  "age_limit": {
+    "min": 20,
+    "max": 30,
+    "cutoff_date": "2026-08-01"
+  },
+  "dates": {
+    "notification": "2026-07-31",
+    "apply_start": "2026-08-01",
+    "apply_end": "2026-08-28",
+    "exam_date": "2026-10-18"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.ibps.in/wp-content/uploads/CRP_PO_MT_XVI_Notification.pdf",
+    "apply_online": "https://ibpsonline.ibps.in/",
+    "official_portal": "https://www.ibps.in/"
+  },
+  "tags": ["Graduate", "Banking", "PO", "IBPS"],
+  "status": "archived"
+}

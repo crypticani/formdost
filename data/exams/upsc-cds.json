@@ -1,0 +1,27 @@
+{
+  "id": "upsc-cds",
+  "title": "UPSC Combined Defence Services Examination (CDS I) 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "Defence",
+  "state": "All India",
+  "vacancies": 457,
+  "qualification": "Bachelor's Degree (or B.E./B.Tech for Air Force/Naval Academy)",
+  "age_limit": {
+    "min": 19,
+    "max": 25,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-09",
+    "apply_start": "2026-12-09",
+    "apply_end": "2026-12-29",
+    "exam_date": "2027-04-11"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/sites/default/files/Notif-CDS-I-2027-Engl.pdf",
+    "apply_online": "https://upsconline.nic.in/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "tags": ["Graduate", "B.Tech", "Defence", "CDS", "IMA", "OTA", "UPSC"],
+  "status": "active"
+}

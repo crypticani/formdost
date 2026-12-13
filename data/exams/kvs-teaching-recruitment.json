@@ -1,0 +1,27 @@
+{
+  "id": "kvs-teaching-recruitment",
+  "title": "KVS PRT, TGT & PGT Direct Recruitment 2027",
+  "conducting_body": "Kendriya Vidyalaya Sangathan (KVS)",
+  "category": "Teaching",
+  "state": "All India",
+  "vacancies": 6414,
+  "qualification": "12th / Graduate / Post Graduate with B.Ed. or D.El.Ed. & CTET",
+  "age_limit": {
+    "min": 18,
+    "max": 40,
+    "cutoff_date": "2027-02-15"
+  },
+  "dates": {
+    "notification": "2027-01-18",
+    "apply_start": "2027-01-22",
+    "apply_end": "2027-02-15",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://kvsangathan.nic.in/sites/default/files/KVS_Recruitment_2027.pdf",
+    "apply_online": "https://kvsangathan.nic.in/",
+    "official_portal": "https://kvsangathan.nic.in/"
+  },
+  "tags": ["Graduate", "Post Graduate", "B.Ed", "D.El.Ed", "CTET", "KVS", "Teaching"],
+  "status": "upcoming"
+}

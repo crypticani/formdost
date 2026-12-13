@@ -1,0 +1,27 @@
+{
+  "id": "gate-exam",
+  "title": "Graduate Aptitude Test in Engineering (GATE) 2027",
+  "conducting_body": "IIT Kanpur (on behalf of NCB-GATE)",
+  "category": "Engineering & GATE",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "B.E./B.Tech/B.Arch/M.Sc. or currently in 3rd/final year",
+  "age_limit": {
+    "min": 18,
+    "max": 99,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-08-24",
+    "apply_start": "2026-08-28",
+    "apply_end": "2026-10-05",
+    "exam_date": "2027-02-06"
+  },
+  "links": {
+    "official_notification_pdf": "https://gate2027.iitk.ac.in/doc/GATE2027_Information_Brochure.pdf",
+    "apply_online": "https://gate2027.iitk.ac.in/",
+    "official_portal": "https://gate2027.iitk.ac.in/"
+  },
+  "tags": ["B.Tech", "B.E.", "M.Sc", "GATE", "PSU", "Engineering"],
+  "status": "archived"
+}

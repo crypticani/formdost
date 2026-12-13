@@ -1,0 +1,27 @@
+{
+  "id": "rrb-group-d",
+  "title": "RRB Level-1 (Group D) Recruitment CEN 01/2027",
+  "conducting_body": "Railway Recruitment Boards (RRB)",
+  "category": "Railway",
+  "state": "All India",
+  "vacancies": 32438,
+  "qualification": "10th Pass or ITI from NCVT/SCVT",
+  "age_limit": {
+    "min": 18,
+    "max": 36,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2027-01-15",
+    "apply_start": "2027-01-20",
+    "apply_end": "2027-02-22",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.rrbapply.gov.in/assets/forms/CEN_01_2027_Level1.pdf",
+    "apply_online": "https://www.rrbapply.gov.in/",
+    "official_portal": "https://www.rrbcdg.gov.in/"
+  },
+  "tags": ["10th Pass", "ITI", "Level 1", "Group D", "Railway"],
+  "status": "upcoming"
+}

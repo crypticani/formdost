@@ -1,0 +1,27 @@
+{
+  "id": "rrb-je",
+  "title": "RRB Junior Engineer (JE) & DMS/CMA Recruitment 2027",
+  "conducting_body": "Railway Recruitment Boards (RRB)",
+  "category": "Railway",
+  "state": "All India",
+  "vacancies": 7951,
+  "qualification": "Diploma or B.E./B.Tech in relevant Engineering discipline",
+  "age_limit": {
+    "min": 18,
+    "max": 36,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2027-02-01",
+    "apply_start": "2027-02-05",
+    "apply_end": "2027-03-06",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.rrbapply.gov.in/assets/forms/CEN_02_2027_JE.pdf",
+    "apply_online": "https://www.rrbapply.gov.in/",
+    "official_portal": "https://www.rrbcdg.gov.in/"
+  },
+  "tags": ["Diploma", "B.Tech", "B.E.", "Junior Engineer", "Railway"],
+  "status": "upcoming"
+}

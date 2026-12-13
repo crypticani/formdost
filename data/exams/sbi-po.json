@@ -1,0 +1,27 @@
+{
+  "id": "sbi-po",
+  "title": "State Bank of India Probationary Officers (SBI PO) 2026–27",
+  "conducting_body": "State Bank of India (SBI)",
+  "category": "Banking",
+  "state": "All India",
+  "vacancies": 600,
+  "qualification": "Graduation in any discipline from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 30,
+    "cutoff_date": "2026-04-01"
+  },
+  "dates": {
+    "notification": "2026-12-03",
+    "apply_start": "2026-12-05",
+    "apply_end": "2026-12-26",
+    "exam_date": "2027-02-14"
+  },
+  "links": {
+    "official_notification_pdf": "https://sbi.co.in/documents/77530/43947057/SBI_PO_2026_27_Notification.pdf",
+    "apply_online": "https://ibpsonline.ibps.in/sbipo26/",
+    "official_portal": "https://sbi.co.in/web/careers"
+  },
+  "tags": ["Graduate", "Banking", "SBI PO", "Probationary Officer"],
+  "status": "active"
+}

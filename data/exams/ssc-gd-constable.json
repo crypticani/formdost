@@ -1,0 +1,27 @@
+{
+  "id": "ssc-gd-constable",
+  "title": "SSC Constable (GD) in CAPFs, SSF & Rifleman (GD) 2027",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "category": "SSC",
+  "state": "All India",
+  "vacancies": 39481,
+  "qualification": "Matriculation (10th Pass) from a recognized Board",
+  "age_limit": {
+    "min": 18,
+    "max": 23,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-11-24",
+    "apply_start": "2026-11-24",
+    "apply_end": "2026-12-24",
+    "exam_date": "2027-02-20"
+  },
+  "links": {
+    "official_notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_GD_2027.pdf",
+    "apply_online": "https://ssc.gov.in/login",
+    "official_portal": "https://ssc.gov.in/"
+  },
+  "tags": ["10th Pass", "Constable", "CAPF", "GD", "SSC"],
+  "status": "active"
+}

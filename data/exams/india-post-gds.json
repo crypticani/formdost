@@ -1,0 +1,27 @@
+{
+  "id": "india-post-gds",
+  "title": "India Post Gramin Dak Sevak (GDS) Recruitment 2027",
+  "conducting_body": "Department of Posts, Ministry of Communications",
+  "category": "Post Office",
+  "state": "All India",
+  "vacancies": 21413,
+  "qualification": "10th Pass (Secondary School Examination) with Maths & English",
+  "age_limit": {
+    "min": 18,
+    "max": 40,
+    "cutoff_date": "2027-02-15"
+  },
+  "dates": {
+    "notification": "2027-01-20",
+    "apply_start": "2027-01-22",
+    "apply_end": "2027-02-15",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://indiapostgdsonline.gov.in/Notifications/GDS_2027_Notification.pdf",
+    "apply_online": "https://indiapostgdsonline.gov.in/",
+    "official_portal": "https://www.indiapost.gov.in/"
+  },
+  "tags": ["10th Pass", "Post Office", "GDS", "BPM", "ABPM"],
+  "status": "upcoming"
+}

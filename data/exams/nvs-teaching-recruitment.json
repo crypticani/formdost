@@ -1,0 +1,27 @@
+{
+  "id": "nvs-teaching-recruitment",
+  "title": "NVS TGT, PGT & Miscellaneous Teacher Recruitment 2026–27",
+  "conducting_body": "Navodaya Vidyalaya Samiti (NVS)",
+  "category": "Teaching",
+  "state": "All India",
+  "vacancies": 2250,
+  "qualification": "Graduate / Post Graduate with B.Ed. & CTET (for TGT)",
+  "age_limit": {
+    "min": 21,
+    "max": 40,
+    "cutoff_date": "2026-12-31"
+  },
+  "dates": {
+    "notification": "2026-12-02",
+    "apply_start": "2026-12-04",
+    "apply_end": "2026-12-31",
+    "exam_date": "2027-03-28"
+  },
+  "links": {
+    "official_notification_pdf": "https://navodaya.gov.in/nvs/en/Recruitment/Notification/",
+    "apply_online": "https://navodaya.gov.in/",
+    "official_portal": "https://navodaya.gov.in/"
+  },
+  "tags": ["Graduate", "Post Graduate", "B.Ed", "CTET", "NVS", "Teaching"],
+  "status": "active"
+}

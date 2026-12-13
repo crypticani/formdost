@@ -1,0 +1,27 @@
+{
+  "id": "rrb-ntpc",
+  "title": "RRB NTPC Undergraduate (10+2) Recruitment 2026–27",
+  "conducting_body": "Railway Recruitment Boards (RRB)",
+  "category": "Railway",
+  "state": "All India",
+  "vacancies": 3445,
+  "qualification": "12th Pass (+2 Stage) or equivalent",
+  "age_limit": {
+    "min": 18,
+    "max": 33,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-01",
+    "apply_start": "2026-12-05",
+    "apply_end": "2027-01-04",
+    "exam_date": "2027-04-12"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.rrbapply.gov.in/assets/forms/CEN_06_2026_NTPC_UG.pdf",
+    "apply_online": "https://www.rrbapply.gov.in/",
+    "official_portal": "https://www.rrbcdg.gov.in/"
+  },
+  "tags": ["12th Pass", "Undergraduate", "Railway", "RRB NTPC"],
+  "status": "active"
+}

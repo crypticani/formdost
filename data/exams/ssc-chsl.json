@@ -1,0 +1,27 @@
+{
+  "id": "ssc-chsl",
+  "title": "SSC Combined Higher Secondary (10+2) Level Exam (CHSL) 2026–27",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "category": "SSC",
+  "state": "All India",
+  "vacancies": 3712,
+  "qualification": "12th Standard or equivalent from a recognized Board",
+  "age_limit": {
+    "min": 18,
+    "max": 27,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-01",
+    "apply_start": "2026-12-01",
+    "apply_end": "2026-12-30",
+    "exam_date": "2027-03-10"
+  },
+  "links": {
+    "official_notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CHSL_2026.pdf",
+    "apply_online": "https://ssc.gov.in/login",
+    "official_portal": "https://ssc.gov.in/"
+  },
+  "tags": ["12th Pass", "LDC", "DEO", "SSC CHSL"],
+  "status": "active"
+}

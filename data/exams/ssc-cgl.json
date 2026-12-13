@@ -1,0 +1,27 @@
+{
+  "id": "ssc-cgl",
+  "title": "SSC Combined Graduate Level Examination (CGLE) 2027",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "category": "SSC",
+  "state": "All India",
+  "vacancies": 14500,
+  "qualification": "Bachelor's Degree in any discipline",
+  "age_limit": {
+    "min": 18,
+    "max": 32,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2027-04-01",
+    "apply_start": "2027-04-01",
+    "apply_end": "2027-05-01",
+    "exam_date": "2027-07-15"
+  },
+  "links": {
+    "official_notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2027.pdf",
+    "apply_online": "https://ssc.gov.in/login",
+    "official_portal": "https://ssc.gov.in/"
+  },
+  "tags": ["Graduate", "Bachelor's Degree", "SSC CGL", "Group B", "Group C"],
+  "status": "upcoming"
+}

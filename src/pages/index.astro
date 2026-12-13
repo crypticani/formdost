@@ -27,6 +27,7 @@ interface Exam {
     apply_online: string;
     official_portal: string;
   };
+  tags?: string[];
   status: 'active' | 'upcoming' | 'archived';
 }
 
@@ -59,9 +60,12 @@ const categories = [
   'Banking',
   'Railway',
   'Defence',
+  'Teaching',
+  'Engineering & GATE',
+  'Post Office',
+  'Secretariat & Parliament',
   'State PSC',
   'PSU',
-  'Teaching',
 ];
 
 const states = Array.from(new Set(exams.map((e) => e.state))).sort((a, b) => {
@@ -110,6 +114,7 @@ const examRows = exams.map((exam) => {
     exam.category,
     exam.state,
     exam.qualification,
+    ...(exam.tags ?? []),
   ]
     .join(' ')
     .toLowerCase();

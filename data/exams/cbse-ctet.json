@@ -1,0 +1,27 @@
+{
+  "id": "cbse-ctet",
+  "title": "Central Teacher Eligibility Test (CTET) February 2027",
+  "conducting_body": "Central Board of Secondary Education (CBSE)",
+  "category": "Teaching",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "12th Pass / Graduate with D.El.Ed. or B.Ed.",
+  "age_limit": {
+    "min": 18,
+    "max": 60,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-11-20",
+    "apply_start": "2026-11-22",
+    "apply_end": "2026-12-22",
+    "exam_date": "2027-02-21"
+  },
+  "links": {
+    "official_notification_pdf": "https://ctet.nic.in/wp-content/uploads/2026/11/CTET-Feb-2027-Information-Bulletin.pdf",
+    "apply_online": "https://ctet.nic.in/",
+    "official_portal": "https://www.cbse.gov.in/"
+  },
+  "tags": ["12th Pass", "Graduate", "B.Ed", "D.El.Ed", "CTET", "Teaching"],
+  "status": "active"
+}

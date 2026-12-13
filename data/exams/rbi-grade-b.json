@@ -1,0 +1,27 @@
+{
+  "id": "rbi-grade-b",
+  "title": "RBI Officers in Grade 'B' (DR) General, DEPR & DSIM 2027",
+  "conducting_body": "Reserve Bank of India (RBI)",
+  "category": "Banking",
+  "state": "All India",
+  "vacancies": 120,
+  "qualification": "Graduate (60% marks) / Master's Degree for DEPR & DSIM",
+  "age_limit": {
+    "min": 21,
+    "max": 30,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2027-01-12",
+    "apply_start": "2027-01-15",
+    "apply_end": "2027-02-10",
+    "exam_date": "2027-03-27"
+  },
+  "links": {
+    "official_notification_pdf": "https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4500",
+    "apply_online": "https://opportunities.rbi.org.in/",
+    "official_portal": "https://www.rbi.org.in/"
+  },
+  "tags": ["Graduate", "Post Graduate", "Banking", "RBI Grade B"],
+  "status": "upcoming"
+}

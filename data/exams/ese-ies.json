@@ -1,0 +1,27 @@
+{
+  "id": "ese-ies",
+  "title": "UPSC Engineering Services Examination (ESE / IES) 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "Engineering & GATE",
+  "state": "All India",
+  "vacancies": 232,
+  "qualification": "Degree in Engineering (B.E./B.Tech) in Civil/Mech/EE/ECE",
+  "age_limit": {
+    "min": 21,
+    "max": 30,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-11-18",
+    "apply_start": "2026-11-18",
+    "apply_end": "2026-12-18",
+    "exam_date": "2027-02-21"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/sites/default/files/Notif-ESE-2027-Engl.pdf",
+    "apply_online": "https://upsconline.nic.in/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "tags": ["B.Tech", "B.E.", "Engineering", "ESE", "IES", "UPSC"],
+  "status": "active"
+}
