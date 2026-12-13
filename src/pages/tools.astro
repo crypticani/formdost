@@ -5,28 +5,73 @@ import presets from '../../data/presets.json';
 
 <BaseLayout
   title="Tools"
-  description="Browser-local photo, signature, and thumb impression resizer for government exam forms."
+  description="Browser-local photo resizer, PDF compressor & merger, and age eligibility calculator for exam forms."
 >
   <section class="space-y-6">
     <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div>
-        <h1 class="text-xl font-semibold text-slate-900">Image Resizer</h1>
+        <h1 class="text-xl font-semibold text-slate-900">Tools</h1>
         <p class="mt-1 text-sm text-slate-600">
-          Resize photos, signatures, and thumb impressions to exact exam specifications.
+          Browser-local photo, PDF, and eligibility utilities for exam applications.
         </p>
       </div>
       <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded self-start sm:self-auto">
-        Processed locally in your browser — your photo never leaves your device.
+        Processed locally in your browser — your files never leave your device.
       </span>
     </div>
 
-    <div class="space-y-4">
+    <!-- Accessible Tab Switcher -->
+    <div
+      role="tablist"
+      aria-label="FormDost Tools"
+      class="flex flex-wrap gap-2 border-b border-slate-200 pb-3"
+    >
+      <button
+        id="tab-resizer"
+        role="tab"
+        type="button"
+        aria-selected="true"
+        aria-controls="panel-resizer"
+        data-tab="resizer"
+        class="tool-tab px-3.5 py-2 text-sm font-medium rounded border border-slate-900 bg-slate-900 text-white"
+      >
+        Photo &amp; Signature Resizer
+      </button>
+      <button
+        id="tab-pdf"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-pdf"
+        data-tab="pdf"
+        class="tool-tab px-3.5 py-2 text-sm font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+      >
+        PDF Compressor &amp; Merger
+      </button>
+      <button
+        id="tab-age"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-age"
+        data-tab="age"
+        class="tool-tab px-3.5 py-2 text-sm font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+      >
+        Age Eligibility Calculator
+      </button>
+    </div>
+
+    <!-- Tab 1: Photo & Signature Resizer -->
+    <div
+      id="panel-resizer"
+      role="tabpanel"
+      aria-labelledby="tab-resizer"
+      class="tool-panel space-y-4"
+    >
       <!-- Step 1: Pick Preset -->
       <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm font-semibold text-slate-900">
-            1. Pick Preset
-          </h2>
+          <h2 class="text-sm font-semibold text-slate-900">1. Pick Preset</h2>
           <span id="preset-spec" class="text-xs text-slate-600">
             {presets[0].note}
           </span>
@@ -61,7 +106,6 @@ import presets from '../../data/presets.json';
           </div>
         </div>
 
-        <!-- Custom Dimensions & KB (shown only for Custom preset) -->
         <div
           id="custom-fields"
           class="hidden grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-200"
@@ -120,7 +164,6 @@ import presets from '../../data/presets.json';
           </div>
         </div>
 
-        <!-- DOP Strip Inputs (shown when checkbox is checked) -->
         <div
           id="dop-fields"
           class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200"
@@ -155,14 +198,12 @@ import presets from '../../data/presets.json';
       <!-- Step 2: Upload File -->
       <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-3">
         <h2 class="text-sm font-semibold text-slate-900">2. Upload File</h2>
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-          <input
-            id="image-input"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            class="block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-800 hover:file:bg-slate-100 cursor-pointer"
-          />
-        </div>
+        <input
+          id="image-input"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          class="block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-800 hover:file:bg-slate-100 cursor-pointer"
+        />
         <p class="text-xs text-slate-500">
           Accepts JPG, PNG, or WebP. Transparent backgrounds are automatically filled with white.
         </p>
@@ -220,6 +261,232 @@ import presets from '../../data/presets.json';
         </div>
       </div>
     </div>
+
+    <!-- Tab 2: PDF Compressor & Merger -->
+    <div
+      id="panel-pdf"
+      role="tabpanel"
+      aria-labelledby="tab-pdf"
+      class="tool-panel hidden space-y-6"
+    >
+      <!-- Images to Single PDF -->
+      <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-base font-semibold text-slate-900">
+            Images to Single A4 PDF (with Target KB Cap)
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-600">
+            Combine JPG/PNG scans (e.g., mark sheets or certificates) into one A4 PDF under a strict file size limit.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="img-pdf-input" class="block text-xs font-medium text-slate-700 mb-1">
+              Select Images (1 or more)
+            </label>
+            <input
+              id="img-pdf-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              class="block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-800 hover:file:bg-slate-100 cursor-pointer"
+            />
+          </div>
+          <div>
+            <label for="img-pdf-cap" class="block text-xs font-medium text-slate-700 mb-1">
+              Target Maximum PDF Size
+            </label>
+            <select
+              id="img-pdf-cap"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            >
+              <option value="100">100 KB</option>
+              <option value="200" selected>200 KB</option>
+              <option value="500">500 KB</option>
+              <option value="1024">1 MB (1024 KB)</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="img-pdf-list" class="hidden divide-y divide-slate-200 border border-slate-200 rounded text-sm"></ul>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="img-pdf-build"
+            type="button"
+            disabled
+            class="px-4 py-2 text-sm font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Create Compressed PDF
+          </button>
+          <a
+            id="img-pdf-download"
+            href="#"
+            download="formdost-documents.pdf"
+            class="hidden px-4 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded hover:bg-slate-100"
+          >
+            Download PDF
+          </a>
+          <span id="img-pdf-status" class="text-xs text-slate-600"></span>
+        </div>
+      </div>
+
+      <!-- Merge PDFs -->
+      <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-base font-semibold text-slate-900">
+            Merge PDFs
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-600">
+            Combine multiple PDF files into one document in your chosen order.
+          </p>
+        </div>
+
+        <div>
+          <label for="merge-pdf-input" class="block text-xs font-medium text-slate-700 mb-1">
+            Select PDFs (2 or more)
+          </label>
+          <input
+            id="merge-pdf-input"
+            type="file"
+            accept="application/pdf"
+            multiple
+            class="block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-800 hover:file:bg-slate-100 cursor-pointer"
+          />
+        </div>
+
+        <ul id="merge-pdf-list" class="hidden divide-y divide-slate-200 border border-slate-200 rounded text-sm"></ul>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="merge-pdf-build"
+            type="button"
+            disabled
+            class="px-4 py-2 text-sm font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Merge PDFs
+          </button>
+          <a
+            id="merge-pdf-download"
+            href="#"
+            download="formdost-merged.pdf"
+            class="hidden px-4 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded hover:bg-slate-100"
+          >
+            Download Merged PDF
+          </a>
+          <span id="merge-pdf-status" class="text-xs text-slate-600"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Age Eligibility Calculator -->
+    <div
+      id="panel-age"
+      role="tabpanel"
+      aria-labelledby="tab-age"
+      class="tool-panel hidden space-y-4"
+    >
+      <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
+        <div class="border-b border-slate-200 pb-3">
+          <h2 class="text-base font-semibold text-slate-900">
+            Age Eligibility Calculator
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-600">
+            Calculate your exact age on an exam's cutoff date with category age relaxation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label for="age-dob" class="block text-xs font-medium text-slate-700 mb-1">
+              Date of Birth
+            </label>
+            <input
+              id="age-dob"
+              type="date"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+
+          <div>
+            <label for="age-cutoff" class="block text-xs font-medium text-slate-700 mb-1">
+              Exam Cutoff Date
+            </label>
+            <input
+              id="age-cutoff"
+              type="date"
+              value="2026-08-01"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+
+          <div>
+            <label for="age-category" class="block text-xs font-medium text-slate-700 mb-1">
+              Category
+            </label>
+            <select
+              id="age-category"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            >
+              <option value="0">UR / EWS (+0 yrs)</option>
+              <option value="3">OBC-NCL (+3 yrs)</option>
+              <option value="5">SC / ST (+5 yrs)</option>
+              <option value="10">PwBD (+10 yrs)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="age-min" class="block text-xs font-medium text-slate-700 mb-1">
+              Min Age (yrs)
+            </label>
+            <input
+              id="age-min"
+              type="number"
+              min="14"
+              max="60"
+              value="18"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+
+          <div>
+            <label for="age-max" class="block text-xs font-medium text-slate-700 mb-1">
+              Base Max Age (yrs)
+            </label>
+            <input
+              id="age-max"
+              type="number"
+              min="18"
+              max="70"
+              value="30"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+        </div>
+
+        <div
+          id="age-result"
+          class="hidden border border-slate-200 rounded p-4 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+        >
+          <div class="space-y-1">
+            <div class="text-xs uppercase tracking-wide font-semibold text-slate-500">
+              Exact Age on Cutoff Date
+            </div>
+            <div id="age-exact" class="text-lg font-semibold text-slate-900"></div>
+            <div id="age-limit-note" class="text-xs text-slate-600"></div>
+          </div>
+          <div>
+            <span
+              id="age-status-badge"
+              class="inline-block px-3 py-1 text-sm font-semibold rounded border"
+            ></span>
+          </div>
+        </div>
+
+        <p id="age-error" class="hidden text-xs font-medium text-red-700"></p>
+      </div>
+    </div>
   </section>
 
   <script define:vars={{ presetsData: presets }} is:inline>
@@ -228,7 +495,33 @@ import presets from '../../data/presets.json';
 
   <script>
     import { processImage } from '../lib/image-tools';
+    import { imagesToPdf, mergePdfs } from '../lib/pdf-tools';
 
+    // --- Tab Switching ---
+    const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.tool-tab'));
+    const tabPanels = Array.from(document.querySelectorAll<HTMLDivElement>('.tool-panel'));
+
+    function activateTab(targetName: string) {
+      for (const btn of tabButtons) {
+        const isActive = btn.dataset.tab === targetName;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'tool-tab px-3.5 py-2 text-sm font-medium rounded border border-slate-900 bg-slate-900 text-white'
+          : 'tool-tab px-3.5 py-2 text-sm font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900';
+      }
+      for (const panel of tabPanels) {
+        const isTarget = panel.id === `panel-${targetName}`;
+        panel.classList.toggle('hidden', !isTarget);
+      }
+    }
+
+    for (const btn of tabButtons) {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tab) activateTab(btn.dataset.tab);
+      });
+    }
+
+    // --- Tab 1: Image Resizer ---
     interface Preset {
       id: string;
       label: string;
@@ -389,5 +682,252 @@ import presets from '../../data/presets.json';
     });
 
     updateUiVisibility();
+
+    // --- Tab 2: PDF Tools ---
+    function renderReorderableList(
+      listEl: HTMLUListElement,
+      files: File[],
+      onUpdate: () => void,
+    ) {
+      listEl.innerHTML = '';
+      listEl.classList.toggle('hidden', files.length === 0);
+
+      files.forEach((file, index) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 px-3 py-2 bg-slate-50';
+
+        const info = document.createElement('span');
+        info.className = 'text-xs text-slate-800 truncate';
+        info.textContent = `${index + 1}. ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1 shrink-0';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.textContent = 'Up';
+        upBtn.disabled = index === 0;
+        upBtn.className =
+          'px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40';
+        upBtn.addEventListener('click', () => {
+          [files[index - 1], files[index]] = [files[index], files[index - 1]];
+          onUpdate();
+        });
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.textContent = 'Down';
+        downBtn.disabled = index === files.length - 1;
+        downBtn.className =
+          'px-2 py-1 text-xs border border-slate-300 rounded bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40';
+        downBtn.addEventListener('click', () => {
+          [files[index], files[index + 1]] = [files[index + 1], files[index]];
+          onUpdate();
+        });
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.textContent = 'Remove';
+        removeBtn.className =
+          'px-2 py-1 text-xs border border-slate-300 rounded bg-white text-red-700 hover:bg-red-50';
+        removeBtn.addEventListener('click', () => {
+          files.splice(index, 1);
+          onUpdate();
+        });
+
+        actions.append(upBtn, downBtn, removeBtn);
+        li.append(info, actions);
+        listEl.append(li);
+      });
+    }
+
+    // Images to PDF
+    const imgPdfInput = document.getElementById('img-pdf-input') as HTMLInputElement;
+    const imgPdfCap = document.getElementById('img-pdf-cap') as HTMLSelectElement;
+    const imgPdfList = document.getElementById('img-pdf-list') as HTMLUListElement;
+    const imgPdfBuild = document.getElementById('img-pdf-build') as HTMLButtonElement;
+    const imgPdfDownload = document.getElementById('img-pdf-download') as HTMLAnchorElement;
+    const imgPdfStatus = document.getElementById('img-pdf-status') as HTMLSpanElement;
+
+    let imgPdfFiles: File[] = [];
+    let imgPdfUrl: string | null = null;
+
+    function refreshImgPdfList() {
+      renderReorderableList(imgPdfList, imgPdfFiles, refreshImgPdfList);
+      imgPdfBuild.disabled = imgPdfFiles.length === 0;
+      imgPdfDownload.classList.add('hidden');
+      imgPdfStatus.textContent = '';
+    }
+
+    imgPdfInput.addEventListener('change', () => {
+      if (!imgPdfInput.files) return;
+      imgPdfFiles = Array.from(imgPdfInput.files);
+      refreshImgPdfList();
+    });
+
+    imgPdfBuild.addEventListener('click', async () => {
+      if (imgPdfFiles.length === 0) return;
+      imgPdfBuild.disabled = true;
+      imgPdfStatus.textContent = 'Building PDF...';
+      imgPdfStatus.className = 'text-xs text-slate-600';
+      imgPdfDownload.classList.add('hidden');
+
+      try {
+        const capKB = Number(imgPdfCap.value) || 200;
+        const result = await imagesToPdf(imgPdfFiles, capKB);
+
+        if (imgPdfUrl) URL.revokeObjectURL(imgPdfUrl);
+        imgPdfUrl = result.url;
+        imgPdfDownload.href = result.url;
+        imgPdfDownload.classList.remove('hidden');
+
+        if (result.withinLimit) {
+          imgPdfStatus.textContent = `Ready: ${result.pageCount} page(s) · ${result.sizeKB} KB (under ${capKB} KB cap).`;
+          imgPdfStatus.className = 'text-xs font-medium text-emerald-700';
+        } else {
+          imgPdfStatus.textContent = `Built ${result.pageCount} page(s) · ${result.sizeKB} KB (exceeds ${capKB} KB cap; try fewer pages or a higher cap).`;
+          imgPdfStatus.className = 'text-xs font-medium text-amber-800';
+        }
+      } catch (err) {
+        imgPdfStatus.textContent =
+          err instanceof Error ? err.message : 'Failed to build PDF.';
+        imgPdfStatus.className = 'text-xs font-medium text-red-700';
+      } finally {
+        imgPdfBuild.disabled = imgPdfFiles.length === 0;
+      }
+    });
+
+    // Merge PDFs
+    const mergePdfInput = document.getElementById('merge-pdf-input') as HTMLInputElement;
+    const mergePdfList = document.getElementById('merge-pdf-list') as HTMLUListElement;
+    const mergePdfBuild = document.getElementById('merge-pdf-build') as HTMLButtonElement;
+    const mergePdfDownload = document.getElementById('merge-pdf-download') as HTMLAnchorElement;
+    const mergePdfStatus = document.getElementById('merge-pdf-status') as HTMLSpanElement;
+
+    let mergePdfFiles: File[] = [];
+    let mergePdfUrl: string | null = null;
+
+    function refreshMergePdfList() {
+      renderReorderableList(mergePdfList, mergePdfFiles, refreshMergePdfList);
+      mergePdfBuild.disabled = mergePdfFiles.length < 2;
+      mergePdfDownload.classList.add('hidden');
+      mergePdfStatus.textContent = '';
+    }
+
+    mergePdfInput.addEventListener('change', () => {
+      if (!mergePdfInput.files) return;
+      mergePdfFiles = Array.from(mergePdfInput.files);
+      refreshMergePdfList();
+    });
+
+    mergePdfBuild.addEventListener('click', async () => {
+      if (mergePdfFiles.length < 2) return;
+      mergePdfBuild.disabled = true;
+      mergePdfStatus.textContent = 'Merging PDFs...';
+      mergePdfStatus.className = 'text-xs text-slate-600';
+      mergePdfDownload.classList.add('hidden');
+
+      try {
+        const result = await mergePdfs(mergePdfFiles);
+
+        if (mergePdfUrl) URL.revokeObjectURL(mergePdfUrl);
+        mergePdfUrl = result.url;
+        mergePdfDownload.href = result.url;
+        mergePdfDownload.classList.remove('hidden');
+
+        mergePdfStatus.textContent = `Merged ${mergePdfFiles.length} PDFs (${result.pageCount} total pages · ${result.sizeKB} KB).`;
+        mergePdfStatus.className = 'text-xs font-medium text-emerald-700';
+      } catch (err) {
+        mergePdfStatus.textContent =
+          err instanceof Error ? err.message : 'Failed to merge PDFs.';
+        mergePdfStatus.className = 'text-xs font-medium text-red-700';
+      } finally {
+        mergePdfBuild.disabled = mergePdfFiles.length < 2;
+      }
+    });
+
+    // --- Tab 3: Age Eligibility Calculator ---
+    const ageDob = document.getElementById('age-dob') as HTMLInputElement;
+    const ageCutoff = document.getElementById('age-cutoff') as HTMLInputElement;
+    const ageCategory = document.getElementById('age-category') as HTMLSelectElement;
+    const ageMin = document.getElementById('age-min') as HTMLInputElement;
+    const ageMax = document.getElementById('age-max') as HTMLInputElement;
+    const ageResult = document.getElementById('age-result') as HTMLDivElement;
+    const ageExact = document.getElementById('age-exact') as HTMLDivElement;
+    const ageLimitNote = document.getElementById('age-limit-note') as HTMLDivElement;
+    const ageStatusBadge = document.getElementById('age-status-badge') as HTMLSpanElement;
+    const ageError = document.getElementById('age-error') as HTMLParagraphElement;
+
+    function calculateExactAge(dobStr: string, cutoffStr: string) {
+      const [y1, m1, d1] = dobStr.split('-').map(Number);
+      const [y2, m2, d2] = cutoffStr.split('-').map(Number);
+
+      let years = y2 - y1;
+      let months = m2 - m1;
+      let days = d2 - d1;
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(Date.UTC(y2, m2 - 1, 0)).getUTCDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      return { years, months, days };
+    }
+
+    function updateAgeCalculator() {
+      ageError.classList.add('hidden');
+      ageResult.classList.add('hidden');
+
+      if (!ageDob.value || !ageCutoff.value) return;
+
+      if (ageDob.value > ageCutoff.value) {
+        ageError.textContent = 'Date of Birth must be earlier than the Cutoff Date.';
+        ageError.classList.remove('hidden');
+        return;
+      }
+
+      const { years, months, days } = calculateExactAge(
+        ageDob.value,
+        ageCutoff.value,
+      );
+      const minAge = Math.max(0, Number(ageMin.value) || 18);
+      const baseMaxAge = Math.max(minAge, Number(ageMax.value) || 30);
+      const relaxation = Number(ageCategory.value) || 0;
+      const effectiveMaxAge = baseMaxAge + relaxation;
+
+      ageExact.textContent = `${years} Years, ${months} Months, ${days} Days`;
+      ageLimitNote.textContent = `Allowed range: ${minAge}–${effectiveMaxAge} yrs (base ${baseMaxAge} yrs + ${relaxation} yrs relaxation)`;
+
+      const isUnderAge = years < minAge;
+      const isOverAge =
+        years > effectiveMaxAge ||
+        (years === effectiveMaxAge && (months > 0 || days > 0));
+
+      if (isUnderAge) {
+        ageStatusBadge.textContent = 'Under-age';
+        ageStatusBadge.className =
+          'inline-block px-3 py-1 text-sm font-semibold rounded border bg-amber-100 text-amber-900 border-amber-300';
+      } else if (isOverAge) {
+        ageStatusBadge.textContent = 'Over-age';
+        ageStatusBadge.className =
+          'inline-block px-3 py-1 text-sm font-semibold rounded border bg-red-100 text-red-900 border-red-300';
+      } else {
+        ageStatusBadge.textContent = 'Eligible';
+        ageStatusBadge.className =
+          'inline-block px-3 py-1 text-sm font-semibold rounded border bg-emerald-100 text-emerald-900 border-emerald-300';
+      }
+
+      ageResult.classList.remove('hidden');
+    }
+
+    for (const el of [ageDob, ageCutoff, ageCategory, ageMin, ageMax]) {
+      el.addEventListener('input', updateAgeCalculator);
+      el.addEventListener('change', updateAgeCalculator);
+    }
   </script>
 </BaseLayout>
