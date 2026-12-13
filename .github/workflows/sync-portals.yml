@@ -26,6 +26,7 @@ jobs:
         run: npm ci
 
       - name: Sync portal notifications
+        id: sync
         run: node scripts/sync-portals.mjs
 
       - name: Validate exam data
@@ -38,7 +39,13 @@ jobs:
           title: 'chore(data): sync latest govt exam notifications'
           body: |
             Automated sync of latest government exam notifications into `data/exams/pending/`.
+
+            ### Portal Sync Summary
+            ${{ steps.sync.outputs.portal_summary }}
+
             Please review and confirm `apply_end` and other details before promoting to `data/exams/`.
           branch: chore/sync-portals
           delete-branch: true
-          add-paths: data/exams/pending/*.json
+          add-paths: |
+            data/exams/pending/*.json
+            data/exams/.sync-history.json

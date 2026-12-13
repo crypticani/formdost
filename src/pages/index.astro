@@ -37,7 +37,7 @@ function collectExamFiles(dir: string): string[] {
     if (entry.isDirectory()) {
       if (entry.name === 'pending') continue;
       results.push(...collectExamFiles(path.join(dir, entry.name)));
-    } else if (entry.isFile() && entry.name.endsWith('.json')) {
+    } else if (entry.isFile() && entry.name.endsWith('.json') && !entry.name.startsWith('.')) {
       results.push(path.join(dir, entry.name));
     }
   }

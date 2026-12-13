@@ -81,7 +81,7 @@ function collectJsonFiles(dirPath, excludeDirNames = new Set()) {
     if (entry.isDirectory()) {
       if (excludeDirNames.has(entry.name)) continue;
       results.push(...collectJsonFiles(path.join(dirPath, entry.name), excludeDirNames));
-    } else if (entry.isFile() && entry.name.endsWith('.json')) {
+    } else if (entry.isFile() && entry.name.endsWith('.json') && !entry.name.startsWith('.')) {
       results.push(path.join(dirPath, entry.name));
     }
   }

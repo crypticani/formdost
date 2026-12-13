@@ -1,12 +1,26 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import * as cheerio from 'cheerio';
 import { PendingExamSchema } from './validate.mjs';
+import * as bpscSource from './sources/bpsc.mjs';
+import * as indiapostSource from './sources/indiapost.mjs';
+import * as ncsSource from './sources/ncs.mjs';
+import * as rrbSource from './sources/rrb.mjs';
+import * as teachingSource from './sources/teaching.mjs';
+import * as upscSource from './sources/upsc.mjs';
 
 const EXAMS_DIR = path.resolve(process.cwd(), 'data/exams');
 const PENDING_DIR = path.resolve(EXAMS_DIR, 'pending');
-const USER_AGENT = 'FormDostBot/1.0 (+https://github.com/crypticani/formdost)';
-const FETCH_TIMEOUT_MS = 15000;
+const SYNC_HISTORY_PATH = path.resolve(EXAMS_DIR, '.sync-history.json');
+
+const SOURCES = [
+  ncsSource,
+  upscSource,
+  rrbSource,
+  teachingSource,
+  indiapostSource,
+  bpscSource,
+];
 
 function getTodayIstDate() {
   return new Intl.DateTimeFormat('en-CA', {
@@ -26,170 +40,92 @@ function slugify(text) {
     .replace(/-+$/g, '');
 }
 
-function resolveUrl(href, baseUrl) {
-  if (!href) return baseUrl;
-  try {
-    return new URL(href.trim(), baseUrl).toString();
-  } catch {
-    return baseUrl;
-  }
+function hashNotice(source, title, pdfUrl) {
+  return crypto
+    .createHash('sha256')
+    .update(`${source}|${title}|${pdfUrl}`)
+    .digest('hex');
 }
 
-function parseDateCandidate(text) {
-  if (!text) return null;
-  const isoMatch = text.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-  if (isoMatch) return isoMatch[0];
-
-  const dmyMatch = text.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
-  if (dmyMatch) {
-    const day = dmyMatch[1].padStart(2, '0');
-    const month = dmyMatch[2].padStart(2, '0');
-    const year = dmyMatch[3];
-    const candidate = `${year}-${month}-${day}`;
-    if (!Number.isNaN(Date.parse(candidate))) return candidate;
-  }
-  return null;
-}
-
-function inferCategory(title, defaultCategory) {
-  const lower = title.toLowerCase();
-  if (lower.includes('upsc') || lower.includes('civil services')) return 'UPSC';
-  if (lower.includes('ssc') || lower.includes('staff selection')) return 'SSC';
-  if (lower.includes('railway') || lower.includes('rrb')) return 'Railway';
-  if (lower.includes('bank') || lower.includes('ibps') || lower.includes('sbi') || lower.includes('rbi')) {
-    return 'Banking';
-  }
-  if (lower.includes('army') || lower.includes('navy') || lower.includes('air force') || lower.includes('nda') || lower.includes('cds')) {
-    return 'Defence';
-  }
-  if (lower.includes('teacher') || lower.includes('ctet') || lower.includes('tet') || lower.includes('teaching')) {
-    return 'Teaching';
-  }
-  if (lower.includes('psc')) return 'State PSC';
-  return defaultCategory;
-}
-
-async function fetchPortalHtml(url) {
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': USER_AGENT,
-      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-    },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-  });
-
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} ${response.statusText}`);
-  }
-
-  return await response.text();
-}
-
-function collectExistingSlugs() {
+function collectExistingSlugs(dirPath = EXAMS_DIR) {
   const slugs = new Set();
-  for (const dir of [EXAMS_DIR, PENDING_DIR]) {
-    if (!fs.existsSync(dir)) continue;
-    for (const file of fs.readdirSync(dir)) {
-      if (file.endsWith('.json')) {
-        slugs.add(file.replace(/\.json$/, ''));
+  if (!fs.existsSync(dirPath)) return slugs;
+
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      for (const subSlug of collectExistingSlugs(path.join(dirPath, entry.name))) {
+        slugs.add(subSlug);
       }
+    } else if (entry.isFile() && entry.name.endsWith('.json') && !entry.name.startsWith('.')) {
+      slugs.add(entry.name.replace(/\.json$/, ''));
     }
   }
   return slugs;
 }
 
-async function scrapeNcs(todayIst) {
-  const portalUrl = 'https://ncs.gov.in/latest-update';
-  const basePortal = 'https://ncs.gov.in/';
-  const html = await fetchPortalHtml(portalUrl);
-  const $ = cheerio.load(html);
-  const items = [];
-
-  $('table tr').each((_, row) => {
-    const cells = $(row).find('td');
-    if (cells.length === 0) return;
-
-    const anchor = $(row).find('a[href]').first();
-    const rawTitle = (anchor.text() || cells.first().text()).replace(/\s+/g, ' ').trim();
-    if (!rawTitle || rawTitle.length < 8) return;
-
-    const rowText = $(row).text().replace(/\s+/g, ' ').trim();
-    const link = resolveUrl(anchor.attr('href'), portalUrl);
-    const parsedDate = parseDateCandidate(rowText);
-
-    items.push({
-      title: rawTitle,
-      conducting_body: 'National Career Service (NCS) / Central & PSU',
-      category: inferCategory(rawTitle, 'PSU'),
-      notificationDate: parsedDate ?? todayIst,
-      applyEnd: 'TBA',
-      pdfUrl: link.toLowerCase().endsWith('.pdf') ? link : portalUrl,
-      applyUrl: link,
-      portalUrl: basePortal,
-    });
-  });
-
-  return items;
+function loadSyncHistory() {
+  if (!fs.existsSync(SYNC_HISTORY_PATH)) {
+    return { hashes: {} };
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(SYNC_HISTORY_PATH, 'utf-8'));
+    if (parsed && typeof parsed.hashes === 'object' && parsed.hashes !== null) {
+      return parsed;
+    }
+  } catch {
+    // Recreate malformed history manifest cleanly
+  }
+  return { hashes: {} };
 }
 
-async function scrapeUpsc(todayIst) {
-  const portalUrl = 'https://upsc.gov.in/advertisements/';
-  const basePortal = 'https://upsc.gov.in/';
-  const html = await fetchPortalHtml(portalUrl);
-  const $ = cheerio.load(html);
-  const items = [];
+function saveSyncHistory(history) {
+  fs.writeFileSync(SYNC_HISTORY_PATH, `${JSON.stringify(history, null, 2)}\n`, 'utf-8');
+}
 
-  const containers = $('table tr, .views-row, .view-content li');
-  containers.each((_, el) => {
-    const anchor = $(el).find('a[href]').first();
-    const rawTitle = (anchor.text() || $(el).text()).replace(/\s+/g, ' ').trim();
-    if (!rawTitle || rawTitle.length < 10) return;
+function writeGithubOutput(portalResults, totalAdded) {
+  const outputPath = process.env.GITHUB_OUTPUT;
+  if (!outputPath) return;
 
-    const href = anchor.attr('href');
-    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+  const lines = portalResults.map(
+    (r) => `- **${r.name}**: ${r.status === 'error' ? `skipped (${r.error})` : `${r.added} new item(s) (${r.fetched} fetched)`}`,
+  );
+  const summary = lines.join('\n');
 
-    const link = resolveUrl(href, portalUrl);
-    const fullText = $(el).text().replace(/\s+/g, ' ').trim();
-    const parsedDate = parseDateCandidate(fullText);
-
-    items.push({
-      title: rawTitle,
-      conducting_body: 'Union Public Service Commission (UPSC)',
-      category: 'UPSC',
-      notificationDate: parsedDate ?? todayIst,
-      applyEnd: 'TBA',
-      pdfUrl: link.toLowerCase().includes('.pdf') ? link : portalUrl,
-      applyUrl: link,
-      portalUrl: basePortal,
-    });
-  });
-
-  return items;
+  fs.appendFileSync(
+    outputPath,
+    `added_count=${totalAdded}\nportal_summary<<EOF\n${summary}\nEOF\n`,
+    'utf-8',
+  );
 }
 
 async function syncPortals() {
   fs.mkdirSync(PENDING_DIR, { recursive: true });
   const todayIst = getTodayIstDate();
   const existingSlugs = collectExistingSlugs();
-
-  const portals = [
-    { name: 'NCS', fn: () => scrapeNcs(todayIst) },
-    { name: 'UPSC', fn: () => scrapeUpsc(todayIst) },
-  ];
+  const history = loadSyncHistory();
 
   let addedCount = 0;
+  const portalResults = [];
 
-  for (const portal of portals) {
+  for (const adapter of SOURCES) {
     let entries = [];
     try {
-      entries = await portal.fn();
-      console.log(`[${portal.name}] Fetched ${entries.length} candidate notice(s).`);
+      entries = await adapter.scrape(todayIst);
+      console.log(`[${adapter.name}] Fetched ${entries.length} candidate notice(s).`);
     } catch (err) {
-      console.warn(`[${portal.name}] Skipped due to fetch/parse error: ${err.message}`);
+      console.warn(`[${adapter.name}] Skipped due to fetch/parse error: ${err.message}`);
+      portalResults.push({ name: adapter.name, status: 'error', error: err.message, fetched: 0, added: 0 });
       continue;
     }
 
+    let portalAdded = 0;
+
     for (const entry of entries) {
+      const itemHash = hashNotice(entry.source, entry.title, entry.pdfUrl);
+      if (history.hashes[itemHash]) {
+        continue;
+      }
+
       const slug = slugify(entry.title);
       if (!slug || existingSlugs.has(slug)) {
         continue;
@@ -200,7 +136,7 @@ async function syncPortals() {
         title: entry.title,
         conducting_body: entry.conducting_body,
         category: entry.category,
-        state: 'All India',
+        state: entry.state || 'All India',
         vacancies: 0,
         qualification: 'As per official notification',
         age_limit: {
@@ -224,17 +160,34 @@ async function syncPortals() {
 
       const parsed = PendingExamSchema.safeParse(candidate);
       if (!parsed.success) {
-        console.warn(`[${portal.name}] Skipping invalid notice "${slug}"`);
+        console.warn(`[${adapter.name}] Skipping invalid notice "${slug}"`);
         continue;
       }
 
       const outPath = path.join(PENDING_DIR, `${slug}.json`);
       fs.writeFileSync(outPath, `${JSON.stringify(parsed.data, null, 2)}\n`, 'utf-8');
       existingSlugs.add(slug);
+      history.hashes[itemHash] = {
+        source: entry.source,
+        title: entry.title,
+        pdf_url: entry.pdfUrl,
+        synced_at: todayIst,
+      };
       addedCount += 1;
-      console.log(`[${portal.name}] Saved pending/${slug}.json`);
+      portalAdded += 1;
+      console.log(`[${adapter.name}] Saved pending/${slug}.json`);
     }
+
+    portalResults.push({
+      name: adapter.name,
+      status: 'ok',
+      fetched: entries.length,
+      added: portalAdded,
+    });
   }
+
+  saveSyncHistory(history);
+  writeGithubOutput(portalResults, addedCount);
 
   console.log(`Portal sync complete. Added ${addedCount} new pending notice(s).`);
 }
