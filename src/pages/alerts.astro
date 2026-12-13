@@ -1,0 +1,439 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface ExamMeta {
+  state: string;
+  category: string;
+}
+
+function collectExamFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name === 'pending') continue;
+      results.push(...collectExamFiles(path.join(dir, entry.name)));
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith('.json') &&
+      !entry.name.startsWith('.')
+    ) {
+      results.push(path.join(dir, entry.name));
+    }
+  }
+  return results.sort();
+}
+
+const examsDir = path.resolve(process.cwd(), 'data/exams');
+const examMetas = collectExamFiles(examsDir).map(
+  (filePath) => JSON.parse(fs.readFileSync(filePath, 'utf-8')) as ExamMeta,
+);
+
+const states = Array.from(new Set(examMetas.map((e) => e.state))).sort((a, b) => {
+  if (a === 'All India') return -1;
+  if (b === 'All India') return 1;
+  return a.localeCompare(b);
+});
+
+const categories = [
+  'All',
+  'SSC',
+  'UPSC',
+  'Railway',
+  'Banking',
+  'Teaching',
+  'Defence',
+  'Engineering & GATE',
+  'Post Office',
+  'Secretariat & Parliament',
+  'State PSC',
+  'PSU',
+];
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout
+  title="Alerts"
+  description="100% browser-local exam alerts, deadline reminders, and notification preferences."
+>
+  <section class="space-y-6">
+    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-xl font-semibold text-slate-900">Alerts &amp; Preferences</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Browser-local alerts for new exams and approaching application deadlines.
+        </p>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded self-start sm:self-auto">
+        100% local &mdash; zero servers, zero tracking.
+      </span>
+    </div>
+
+    <!-- Section 1: Notification Preferences -->
+    <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">
+            1. Notification Preferences
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            Choose which exams and deadlines trigger alerts in your browser.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="notif-perm-status"
+            class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded border bg-slate-50 text-slate-700 border-slate-200"
+          >
+            Permission: Default
+          </span>
+          <button
+            id="enable-notif-btn"
+            type="button"
+            class="px-3 py-1.5 text-xs font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800 disabled:opacity-50"
+          >
+            Enable Browser Notifications
+          </button>
+        </div>
+      </div>
+
+      <form id="alert-prefs-form" class="space-y-4" onsubmit="return false;">
+        <div class="flex flex-wrap items-center gap-6">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-800 cursor-pointer select-none">
+            <input
+              id="pref-enabled"
+              type="checkbox"
+              class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+            />
+            <span>Enable local alert matching</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 text-sm text-slate-800 cursor-pointer select-none">
+            <input
+              id="pref-saved-only"
+              type="checkbox"
+              class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+            />
+            <span>Only alert on starred/saved exams</span>
+          </label>
+        </div>
+
+        <div>
+          <div class="text-xs font-medium text-slate-700 mb-2">Categories</div>
+          <div class="flex flex-wrap gap-2">
+            {
+              categories.map((cat) => (
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded cursor-pointer select-none hover:bg-slate-100">
+                  <input
+                    type="checkbox"
+                    name="pref-category"
+                    value={cat}
+                    class="pref-category-cb h-3.5 w-3.5 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                  />
+                  <span class="text-slate-800">{cat}</span>
+                </label>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pref-state" class="block text-xs font-medium text-slate-700 mb-1">
+              Home State
+            </label>
+            <select
+              id="pref-state"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            >
+              {states.map((st) => <option value={st}>{st}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <div class="block text-xs font-medium text-slate-700 mb-1">
+              Deadline Reminders (days before last date)
+            </div>
+            <div class="flex flex-wrap items-center gap-3 h-9">
+              {
+                [7, 3, 1].map((days) => (
+                  <label class="inline-flex items-center gap-1.5 text-xs text-slate-800 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      value={String(days)}
+                      class="pref-deadline-cb h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                    />
+                    <span>{days === 1 ? '1 day' : `${days} days`}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-1">
+          <button
+            id="save-prefs-btn"
+            type="submit"
+            class="px-4 py-2 text-sm font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800"
+          >
+            Save Preferences
+          </button>
+          <span id="prefs-saved-msg" class="hidden text-xs font-medium text-emerald-700">
+            Preferences saved and alerts refreshed.
+          </span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 2: Your Alert Feed -->
+    <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">2. Your Alert Feed</h2>
+          <p id="alert-feed-count" class="text-xs text-slate-600 mt-0.5">
+            Loading alerts...
+          </p>
+        </div>
+        <button
+          id="mark-all-read-btn"
+          type="button"
+          class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40"
+        >
+          Mark all as read
+        </button>
+      </div>
+
+      <ul id="alert-feed-list" class="divide-y divide-slate-200"></ul>
+
+      <div id="alert-feed-empty" class="hidden py-8 text-center text-sm text-slate-600">
+        No alerts yet matching your preferences. Adjust your filters above or check back later.
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ basePath: base }} is:inline>
+    window.__FORMDOST_ALERTS_BASE__ = basePath;
+  </script>
+
+  <script>
+    import {
+      ALERTS_UPDATED_EVENT,
+      checkAndTriggerAlerts,
+      downloadExamIcs,
+      loadAlertPrefs,
+      loadAlerts,
+      markAllAlertsRead,
+      saveAlertPrefs,
+      type AlertItem,
+    } from '../lib/notifications';
+
+    const permStatusEl = document.getElementById('notif-perm-status') as HTMLSpanElement;
+    const enableNotifBtn = document.getElementById('enable-notif-btn') as HTMLButtonElement;
+
+    const prefEnabled = document.getElementById('pref-enabled') as HTMLInputElement;
+    const prefSavedOnly = document.getElementById('pref-saved-only') as HTMLInputElement;
+    const prefState = document.getElementById('pref-state') as HTMLSelectElement;
+    const categoryCheckboxes = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.pref-category-cb'),
+    );
+    const deadlineCheckboxes = Array.from(
+      document.querySelectorAll<HTMLInputElement>('.pref-deadline-cb'),
+    );
+    const prefsForm = document.getElementById('alert-prefs-form') as HTMLFormElement;
+    const prefsSavedMsg = document.getElementById('prefs-saved-msg') as HTMLSpanElement;
+
+    const alertFeedCount = document.getElementById('alert-feed-count') as HTMLParagraphElement;
+    const markAllReadBtn = document.getElementById('mark-all-read-btn') as HTMLButtonElement;
+    const alertFeedList = document.getElementById('alert-feed-list') as HTMLUListElement;
+    const alertFeedEmpty = document.getElementById('alert-feed-empty') as HTMLDivElement;
+
+    const baseUrl =
+      (window as unknown as { __FORMDOST_ALERTS_BASE__?: string }).__FORMDOST_ALERTS_BASE__ || '';
+
+    function syncPermissionUi() {
+      if (typeof Notification === 'undefined') {
+        permStatusEl.textContent = 'Permission: Unsupported';
+        enableNotifBtn.disabled = true;
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === 'granted') {
+        permStatusEl.textContent = 'Permission: Granted';
+        permStatusEl.className =
+          'inline-flex items-center px-2.5 py-1 text-xs font-medium rounded border bg-emerald-50 text-emerald-700 border-emerald-200';
+        enableNotifBtn.textContent = 'Browser Notifications Enabled';
+        enableNotifBtn.disabled = true;
+      } else if (perm === 'denied') {
+        permStatusEl.textContent = 'Permission: Blocked';
+        permStatusEl.className =
+          'inline-flex items-center px-2.5 py-1 text-xs font-medium rounded border bg-red-50 text-red-700 border-red-200';
+        enableNotifBtn.textContent = 'Notifications Blocked in Browser';
+        enableNotifBtn.disabled = true;
+      } else {
+        permStatusEl.textContent = 'Permission: Default';
+        permStatusEl.className =
+          'inline-flex items-center px-2.5 py-1 text-xs font-medium rounded border bg-slate-50 text-slate-700 border-slate-200';
+        enableNotifBtn.textContent = 'Enable Browser Notifications';
+        enableNotifBtn.disabled = false;
+      }
+    }
+
+    enableNotifBtn.addEventListener('click', async () => {
+      if (typeof Notification === 'undefined') return;
+      try {
+        await Notification.requestPermission();
+      } catch {
+        // Ignore permission request errors
+      }
+      syncPermissionUi();
+    });
+
+    function hydratePrefsForm() {
+      const prefs = loadAlertPrefs();
+      prefEnabled.checked = prefs.enabled;
+      prefSavedOnly.checked = prefs.onlySavedExams;
+      if (Array.from(prefState.options).some((opt) => opt.value === prefs.state)) {
+        prefState.value = prefs.state;
+      }
+      for (const cb of categoryCheckboxes) {
+        cb.checked = prefs.categories.includes(cb.value);
+      }
+      for (const cb of deadlineCheckboxes) {
+        cb.checked = prefs.deadlineDays.includes(Number(cb.value));
+      }
+    }
+
+    // Keep "All" checkbox mutually exclusive with individual category selections
+    for (const cb of categoryCheckboxes) {
+      cb.addEventListener('change', () => {
+        if (cb.value === 'All' && cb.checked) {
+          for (const other of categoryCheckboxes) {
+            if (other.value !== 'All') other.checked = false;
+          }
+        } else if (cb.value !== 'All' && cb.checked) {
+          const allCb = categoryCheckboxes.find((x) => x.value === 'All');
+          if (allCb) allCb.checked = false;
+        }
+      });
+    }
+
+    function renderAlertsFeed(alerts: AlertItem[]) {
+      alertFeedList.innerHTML = '';
+      const unreadCount = alerts.filter((a) => !a.read).length;
+
+      alertFeedCount.textContent =
+        alerts.length === 0
+          ? '0 alerts'
+          : `${alerts.length} alert${alerts.length === 1 ? '' : 's'} (${unreadCount} unread)`;
+      markAllReadBtn.disabled = unreadCount === 0;
+      alertFeedEmpty.classList.toggle('hidden', alerts.length > 0);
+
+      for (const alert of alerts) {
+        const li = document.createElement('li');
+        li.className = `py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+          alert.read ? 'opacity-75' : ''
+        }`;
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1';
+
+        const badges = document.createElement('div');
+        badges.className = 'flex flex-wrap items-center gap-1.5';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className =
+          alert.type === 'deadline'
+            ? 'inline-block px-2 py-0.5 text-[11px] font-medium rounded border bg-amber-50 text-amber-800 border-amber-200'
+            : 'inline-block px-2 py-0.5 text-[11px] font-medium rounded border bg-blue-50 text-blue-700 border-blue-200';
+        typeBadge.textContent = alert.type === 'deadline' ? 'Deadline' : 'New Exam';
+        badges.appendChild(typeBadge);
+
+        if (!alert.read) {
+          const unreadBadge = document.createElement('span');
+          unreadBadge.className =
+            'inline-block px-2 py-0.5 text-[11px] font-semibold rounded border bg-slate-900 text-white border-slate-900';
+          unreadBadge.textContent = 'Unread';
+          badges.appendChild(unreadBadge);
+        }
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-sm font-semibold text-slate-900';
+        titleEl.textContent = alert.title;
+
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'text-xs text-slate-600';
+        bodyEl.textContent = alert.body;
+
+        info.append(badges, titleEl, bodyEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+
+        const icsBtn = document.createElement('button');
+        icsBtn.type = 'button';
+        icsBtn.textContent = 'Download .ics';
+        icsBtn.className =
+          'px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-100 hover:text-slate-900';
+        icsBtn.addEventListener('click', () => {
+          downloadExamIcs(alert.exam);
+        });
+
+        const applyLink = document.createElement('a');
+        applyLink.href = alert.exam.links.apply_online || alert.exam.links.official_portal;
+        applyLink.target = '_blank';
+        applyLink.rel = 'noopener noreferrer';
+        applyLink.textContent = 'Apply Link';
+        applyLink.className =
+          'px-3 py-1.5 text-xs font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800';
+
+        actions.append(icsBtn, applyLink);
+        li.append(info, actions);
+        alertFeedList.appendChild(li);
+      }
+    }
+
+    prefsForm.addEventListener('submit', async () => {
+      const selectedCats = categoryCheckboxes
+        .filter((cb) => cb.checked)
+        .map((cb) => cb.value);
+      const selectedDays = deadlineCheckboxes
+        .filter((cb) => cb.checked)
+        .map((cb) => Number(cb.value))
+        .filter((n) => !Number.isNaN(n));
+
+      saveAlertPrefs({
+        enabled: prefEnabled.checked,
+        categories: selectedCats.length > 0 ? selectedCats : ['All'],
+        state: prefState.value || 'All India',
+        deadlineDays: selectedDays,
+        onlySavedExams: prefSavedOnly.checked,
+      });
+
+      prefsSavedMsg.classList.remove('hidden');
+      window.setTimeout(() => prefsSavedMsg.classList.add('hidden'), 3000);
+
+      const updated = await checkAndTriggerAlerts(baseUrl);
+      renderAlertsFeed(updated);
+    });
+
+    markAllReadBtn.addEventListener('click', () => {
+      markAllAlertsRead();
+      renderAlertsFeed(loadAlerts());
+    });
+
+    window.addEventListener(ALERTS_UPDATED_EVENT, () => {
+      renderAlertsFeed(loadAlerts());
+    });
+
+    syncPermissionUi();
+    hydratePrefsForm();
+    renderAlertsFeed(loadAlerts());
+    checkAndTriggerAlerts(baseUrl)
+      .then(renderAlertsFeed)
+      .catch(() => {});
+  </script>
+</BaseLayout>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FormDost">
+  <rect width="512" height="512" rx="96" fill="#0f172a" />
+  <rect x="120" y="96" width="272" height="320" rx="24" fill="#ffffff" />
+  <rect x="160" y="152" width="192" height="28" rx="8" fill="#0f172a" />
+  <rect x="160" y="212" width="144" height="24" rx="8" fill="#475569" />
+  <rect x="160" y="264" width="168" height="24" rx="8" fill="#475569" />
+  <path d="M168 340l32 32 72-72" fill="none" stroke="#0f172a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

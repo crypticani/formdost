@@ -17,6 +17,7 @@ const navLinks = [
   { label: 'Calendar', href: `${base}/calendar` },
   { label: 'Certificates', href: `${base}/certificates` },
   { label: 'Tools', href: `${base}/tools` },
+  { label: 'Alerts', href: `${base}/alerts`, isAlerts: true },
 ];
 ---
 
@@ -31,6 +32,7 @@ const navLinks = [
     />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
     <link rel="manifest" href={`${base}/manifest.webmanifest`} />
     <title>{title} | FormDost</title>
   </head>
@@ -56,13 +58,21 @@ const navLinks = [
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
                   class:list={[
-                    'hover:text-slate-900',
+                    'inline-flex items-center gap-1 hover:text-slate-900',
                     isActive
                       ? 'font-semibold text-slate-900 underline underline-offset-4'
                       : 'text-slate-600',
                   ]}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {link.isAlerts && (
+                    <span
+                      id="alerts-badge"
+                      class="hidden px-1.5 py-0.5 text-[11px] font-semibold leading-none rounded-full bg-slate-900 text-white no-underline"
+                    >
+                      0
+                    </span>
+                  )}
                 </a>
               );
             })
@@ -81,6 +91,13 @@ const navLinks = [
       >
         <p>100% browser-local tools. Zero ads. Zero tracking.</p>
         <div class="flex items-center gap-4">
+          <button
+            id="pwa-install-btn"
+            type="button"
+            class="hidden text-slate-700 hover:text-slate-900 underline underline-offset-2"
+          >
+            Install App
+          </button>
           <a
             href="https://github.com/crypticani/formdost/issues/new/choose"
             target="_blank"
@@ -101,12 +118,63 @@ const navLinks = [
       </div>
     </footer>
 
-    <script is:inline define:vars={{ swUrl: `${base}/sw.js` }}>
+    <script is:inline define:vars={{ swUrl: `${base}/sw.js`, basePath: base }}>
+      window.__FORMDOST_BASE__ = basePath;
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register(swUrl).catch(() => {});
         });
       }
+    </script>
+
+    <script>
+      import {
+        ALERTS_UPDATED_EVENT,
+        checkAndTriggerAlerts,
+        getUnreadCount,
+      } from '../lib/notifications';
+
+      const alertsBadge = document.getElementById('alerts-badge');
+      const installBtn = document.getElementById('pwa-install-btn') as HTMLButtonElement | null;
+
+      function syncAlertsBadge() {
+        if (!alertsBadge) return;
+        const count = getUnreadCount();
+        alertsBadge.textContent = count > 99 ? '99+' : String(count);
+        alertsBadge.classList.toggle('hidden', count === 0);
+      }
+
+      syncAlertsBadge();
+      window.addEventListener(ALERTS_UPDATED_EVENT, syncAlertsBadge);
+      window.addEventListener('load', () => {
+        const basePath = (window as unknown as { __FORMDOST_BASE__?: string }).__FORMDOST_BASE__ || '';
+        checkAndTriggerAlerts(basePath).catch(() => {});
+      });
+
+      interface BeforeInstallPromptEvent extends Event {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+      }
+
+      let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e as BeforeInstallPromptEvent;
+        installBtn?.classList.remove('hidden');
+      });
+
+      installBtn?.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        await deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBtn?.classList.add('hidden');
+      });
     </script>
   </body>
 </html>

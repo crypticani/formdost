@@ -1,9 +1,21 @@
-const CACHE_NAME = 'formdost-v1';
-const CORE_ASSETS = ['/', '/calendar', '/certificates', '/tools', '/manifest.webmanifest'];
+const CACHE_NAME = 'formdost-v2';
+const CORE_ASSETS = [
+  '/',
+  '/tools',
+  '/calendar',
+  '/certificates',
+  '/alerts',
+  '/exams-index.json',
+  '/manifest.webmanifest',
+  '/icon.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -12,11 +24,20 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
+        Promise.all(
+          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
 });
+
+function isNetworkFirstRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  if (url.pathname.endsWith('.json')) return true;
+  const accept = request.headers.get('accept') || '';
+  return accept.includes('text/html');
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
@@ -25,6 +46,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (isNetworkFirstRequest(request, url)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          if (request.mode === 'navigate') {
+            return (await caches.match('/')) || Response.error();
+          }
+          return Response.error();
+        }),
+    );
+    return;
+  }
+
+  // Cache-First for static assets (JS, CSS, images, icons, fonts)
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
@@ -37,12 +81,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => {
-          if (request.mode === 'navigate') {
-            return caches.match('/');
-          }
-          return Response.error();
-        });
+        .catch(() => Response.error());
     }),
   );
 });
