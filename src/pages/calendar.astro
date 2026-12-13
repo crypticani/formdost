@@ -16,9 +16,29 @@ interface Exam {
     exam_date: string;
   };
   links: {
-    apply_online: string;
+    official_notification_pdf?: string;
+    apply_online?: string;
+    official_portal?: string;
   };
   status: 'active' | 'upcoming' | 'archived';
+}
+
+interface CalendarExamPayload {
+  id: string;
+  title: string;
+  conducting_body: string;
+  category: string;
+  state: string;
+  status: 'active' | 'upcoming';
+  dates: {
+    apply_start: string;
+    apply_end: string;
+    exam_date: string;
+  };
+  links: {
+    official_notification_pdf: string;
+    apply_online: string;
+  };
 }
 
 const examsDir = path.resolve(process.cwd(), 'data/exams');
@@ -27,142 +47,253 @@ const examFiles = fs
   .filter((file) => file.endsWith('.json'))
   .sort();
 
-const exams: Exam[] = examFiles.map((file) => {
-  const raw = fs.readFileSync(path.join(examsDir, file), 'utf-8');
-  return JSON.parse(raw) as Exam;
-});
+const exams: CalendarExamPayload[] = examFiles
+  .map((file) => {
+    const raw = fs.readFileSync(path.join(examsDir, file), 'utf-8');
+    return JSON.parse(raw) as Exam;
+  })
+  .filter((exam): exam is Exam & { status: 'active' | 'upcoming' } =>
+    exam.status === 'active' || exam.status === 'upcoming',
+  )
+  .map((exam) => ({
+    id: exam.id,
+    title: exam.title,
+    conducting_body: exam.conducting_body,
+    category: exam.category,
+    state: exam.state,
+    status: exam.status,
+    dates: {
+      apply_start: exam.dates.apply_start,
+      apply_end: exam.dates.apply_end,
+      exam_date: exam.dates.exam_date,
+    },
+    links: {
+      official_notification_pdf: exam.links.official_notification_pdf ?? '',
+      apply_online: exam.links.apply_online ?? '',
+    },
+  }))
+  .sort((a, b) => a.dates.apply_end.localeCompare(b.dates.apply_end));
 
-// Sort chronologically by application deadline
-exams.sort((a, b) => a.dates.apply_end.localeCompare(b.dates.apply_end));
-
-function formatDate(isoDate: string): string {
-  if (isoDate === 'TBA') return 'TBA';
-  const [year, month, day] = isoDate.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-function getMonthKey(isoDate: string): string {
-  const [year, month] = isoDate.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, 1));
-  return date.toLocaleDateString('en-IN', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-const groupedByMonth: { monthLabel: string; items: Exam[] }[] = [];
-const monthMap = new Map<string, Exam[]>();
-
-for (const exam of exams) {
-  const key = getMonthKey(exam.dates.apply_end);
-  let bucket = monthMap.get(key);
-  if (!bucket) {
-    bucket = [];
-    monthMap.set(key, bucket);
-    groupedByMonth.push({ monthLabel: key, items: bucket });
-  }
-  bucket.push(exam);
-}
+const serializedExams = JSON.stringify(exams).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout
   title="Calendar"
-  description="Chronological exam schedule with notification dates, application deadlines, exam dates, and .ics calendar export."
+  description="Interactive monthly exam calendar with application start dates, deadlines, exam dates, and .ics export."
 >
-  <section class="space-y-6">
-    <div class="border-b border-slate-200 pb-4">
-      <h1 class="text-xl font-semibold text-slate-900">Calendar</h1>
-      <p class="mt-1 text-sm text-slate-600">
-        Chronological timeline of application deadlines and exam dates. Export any exam to Google, Apple, or Outlook Calendar.
-      </p>
+  <section class="space-y-5">
+    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-semibold text-slate-900">Calendar</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Monthly exam milestones, application deadlines, and 1-click .ics calendar export.
+        </p>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700"
+        aria-label="Calendar legend"
+      >
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" aria-hidden="true"></span>
+          Apply Start
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block" aria-hidden="true"></span>
+          Last Date
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block" aria-hidden="true"></span>
+          Exam Date
+        </span>
+      </div>
     </div>
 
-    <div class="space-y-8">
-      {
-        groupedByMonth.map((group) => (
-          <div class="space-y-3">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-700 border-b border-slate-200 pb-1.5">
-              {group.monthLabel}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <!-- Left 2/3: Monthly Calendar Grid + Upcoming Deadlines Toggle -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="border border-slate-200 rounded-md bg-white overflow-hidden">
+          <!-- Month Navigation Header -->
+          <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50">
+            <h2 id="calendar-month-label" class="text-base font-semibold text-slate-900">
+              Loading...
             </h2>
-
-            <div class="space-y-3">
-              {group.items.map((exam) => (
-                <article class="border border-slate-200 rounded-md p-4 bg-white space-y-3">
-                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-                    <div>
-                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span class="inline-block px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 rounded">
-                          {exam.category}
-                        </span>
-                        <span class="inline-block px-2 py-0.5 text-xs text-slate-600 border border-slate-200 rounded">
-                          {exam.state}
-                        </span>
-                      </div>
-                      <h3 class="text-base font-semibold text-slate-900">
-                        {exam.title}
-                      </h3>
-                      <p class="text-xs text-slate-600 mt-0.5">
-                        {exam.conducting_body}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      class="ics-btn shrink-0 inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100"
-                      data-id={exam.id}
-                      data-title={exam.title}
-                      data-body={exam.conducting_body}
-                      data-apply-end={exam.dates.apply_end}
-                      data-exam-date={exam.dates.exam_date}
-                      data-url={exam.links.apply_online}
-                    >
-                      Add to Calendar (.ics)
-                    </button>
-                  </div>
-
-                  <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-200 text-xs">
-                    <div>
-                      <dt class="text-slate-500">Notification</dt>
-                      <dd class="font-medium text-slate-900 mt-0.5">
-                        {formatDate(exam.dates.notification)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt class="text-slate-500">Apply Start</dt>
-                      <dd class="font-medium text-slate-900 mt-0.5">
-                        {formatDate(exam.dates.apply_start)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt class="text-slate-500">Apply Deadline</dt>
-                      <dd class="font-semibold text-slate-900 mt-0.5">
-                        {formatDate(exam.dates.apply_end)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt class="text-slate-500">Exam Date</dt>
-                      <dd class="font-medium text-slate-900 mt-0.5">
-                        {formatDate(exam.dates.exam_date)}
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-              ))}
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="cal-prev-btn"
+                class="px-2.5 py-1 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100"
+              >
+                &larr; Prev
+              </button>
+              <button
+                type="button"
+                id="cal-today-btn"
+                class="px-2.5 py-1 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100"
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                id="cal-next-btn"
+                class="px-2.5 py-1 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100"
+              >
+                Next &rarr;
+              </button>
             </div>
           </div>
-        ))
-      }
+
+          <!-- Weekday Headers (Mon - Sun) -->
+          <div class="grid grid-cols-7 border-b border-slate-200 bg-white text-center text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <div class="py-2">Mon</div>
+            <div class="py-2">Tue</div>
+            <div class="py-2">Wed</div>
+            <div class="py-2">Thu</div>
+            <div class="py-2">Fri</div>
+            <div class="py-2">Sat</div>
+            <div class="py-2">Sun</div>
+          </div>
+
+          <!-- 7-Column Date Grid -->
+          <div id="calendar-grid" class="grid grid-cols-7 bg-slate-200 gap-px" role="grid" aria-labelledby="calendar-month-label">
+            <!-- Populated client-side -->
+          </div>
+        </div>
+
+        <!-- View All Upcoming Deadlines Toggle -->
+        <div class="space-y-3">
+          <button
+            type="button"
+            id="toggle-deadlines-btn"
+            aria-expanded="false"
+            aria-controls="upcoming-deadlines-panel"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded-md hover:bg-slate-50"
+          >
+            <span id="toggle-deadlines-label">View All Upcoming Deadlines ({exams.length})</span>
+          </button>
+
+          <div id="upcoming-deadlines-panel" class="hidden space-y-2.5">
+            <!-- Populated client-side -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 1/3: Sticky Selected Date Details Panel -->
+      <aside
+        class="lg:col-span-1 lg:sticky lg:top-6 border border-slate-200 rounded-md bg-white p-4 space-y-4"
+        aria-label="Selected Date Details"
+      >
+        <div class="border-b border-slate-200 pb-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            Selected Date Details
+          </p>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <h3 id="selected-date-heading" class="text-base font-semibold text-slate-900">
+              Select a date
+            </h3>
+            <span
+              id="selected-today-badge"
+              class="hidden px-2 py-0.5 text-[11px] font-semibold bg-slate-900 text-white rounded"
+            >
+              Today
+            </span>
+          </div>
+        </div>
+
+        <div id="selected-date-events" class="space-y-3">
+          <!-- Populated client-side -->
+        </div>
+      </aside>
     </div>
   </section>
 
+  <script id="calendar-exams-data" type="application/json" set:html={serializedExams} />
+
   <script>
+    type MilestoneType = 'apply_start' | 'apply_end' | 'exam_date';
+
+    interface ExamRecord {
+      id: string;
+      title: string;
+      conducting_body: string;
+      category: string;
+      state: string;
+      status: 'active' | 'upcoming';
+      dates: {
+        apply_start: string;
+        apply_end: string;
+        exam_date: string;
+      };
+      links: {
+        official_notification_pdf: string;
+        apply_online: string;
+      };
+    }
+
+    interface MilestoneEvent {
+      type: MilestoneType;
+      label: string;
+      date: string;
+      exam: ExamRecord;
+    }
+
+    const MILESTONE_META: Record<
+      MilestoneType,
+      { label: string; dotClass: string; pillClass: string }
+    > = {
+      apply_start: {
+        label: 'Apply Starts',
+        dotClass: 'bg-amber-500',
+        pillClass: 'bg-amber-100 text-amber-900 border-amber-300',
+      },
+      apply_end: {
+        label: 'Last Date',
+        dotClass: 'bg-red-600',
+        pillClass: 'bg-red-100 text-red-900 border-red-300',
+      },
+      exam_date: {
+        label: 'Exam Date',
+        dotClass: 'bg-blue-600',
+        pillClass: 'bg-blue-100 text-blue-900 border-blue-300',
+      },
+    };
+
+    function isIsoDate(value: string | undefined): value is string {
+      return Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value));
+    }
+
+    function toIsoDate(year: number, monthIndex: number, day: number): string {
+      const y = String(year);
+      const m = String(monthIndex + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(isoDate: string): string {
+      if (!isIsoDate(isoDate)) return isoDate || 'TBA';
+      const [year, month, day] = isoDate.split('-').map(Number);
+      const dt = new Date(Date.UTC(year, month - 1, day));
+      return dt.toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    }
+
+    function formatShortDate(isoDate: string): string {
+      if (!isIsoDate(isoDate)) return isoDate || 'TBA';
+      const [year, month, day] = isoDate.split('-').map(Number);
+      const dt = new Date(Date.UTC(year, month - 1, day));
+      return dt.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    }
+
     function toIcsDate(isoDate: string): string {
       return isoDate.replace(/-/g, '');
     }
@@ -184,14 +315,7 @@ for (const exam of exams) {
         .replace(/\n/g, '\\n');
     }
 
-    function buildIcsContent(params: {
-      id: string;
-      title: string;
-      body: string;
-      applyEnd: string;
-      examDate: string;
-      url: string;
-    }): string {
+    function downloadExamIcs(exam: ExamRecord): void {
       const stamp = new Date()
         .toISOString()
         .replace(/[-:]/g, '')
@@ -202,58 +326,460 @@ for (const exam of exams) {
         'VERSION:2.0',
         'PRODID:-//FormDost//Exam Calendar//EN',
         'CALSCALE:GREGORIAN',
-        'BEGIN:VEVENT',
-        `UID:${params.id}-deadline@formdost`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${toIcsDate(params.applyEnd)}`,
-        `DTEND;VALUE=DATE:${nextDayIcsDate(params.applyEnd)}`,
-        `SUMMARY:${escapeIcsText(`Apply Deadline: ${params.title}`)}`,
-        `DESCRIPTION:${escapeIcsText(`Conducting Body: ${params.body}\nApply: ${params.url}`)}`,
-        `URL:${params.url}`,
-        'END:VEVENT',
       ];
 
-      if (params.examDate && params.examDate !== 'TBA') {
+      const examUrl = exam.links.apply_online || exam.links.official_notification_pdf || '';
+
+      if (isIsoDate(exam.dates.apply_start)) {
         lines.push(
           'BEGIN:VEVENT',
-          `UID:${params.id}-exam@formdost`,
+          `UID:${exam.id}-apply-start@formdost`,
           `DTSTAMP:${stamp}`,
-          `DTSTART;VALUE=DATE:${toIcsDate(params.examDate)}`,
-          `DTEND;VALUE=DATE:${nextDayIcsDate(params.examDate)}`,
-          `SUMMARY:${escapeIcsText(`Exam Date: ${params.title}`)}`,
-          `DESCRIPTION:${escapeIcsText(`Conducting Body: ${params.body}`)}`,
-          `URL:${params.url}`,
+          `DTSTART;VALUE=DATE:${toIcsDate(exam.dates.apply_start)}`,
+          `DTEND;VALUE=DATE:${nextDayIcsDate(exam.dates.apply_start)}`,
+          `SUMMARY:${escapeIcsText(`Apply Starts: ${exam.title}`)}`,
+          `DESCRIPTION:${escapeIcsText(`Conducting Body: ${exam.conducting_body}${examUrl ? `\nApply: ${examUrl}` : ''}`)}`,
+          ...(examUrl ? [`URL:${examUrl}`] : []),
+          'END:VEVENT',
+        );
+      }
+
+      if (isIsoDate(exam.dates.apply_end)) {
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${exam.id}-deadline@formdost`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${toIcsDate(exam.dates.apply_end)}`,
+          `DTEND;VALUE=DATE:${nextDayIcsDate(exam.dates.apply_end)}`,
+          `SUMMARY:${escapeIcsText(`Last Date: ${exam.title}`)}`,
+          `DESCRIPTION:${escapeIcsText(`Conducting Body: ${exam.conducting_body}${examUrl ? `\nApply: ${examUrl}` : ''}`)}`,
+          ...(examUrl ? [`URL:${examUrl}`] : []),
+          'END:VEVENT',
+        );
+      }
+
+      if (isIsoDate(exam.dates.exam_date)) {
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${exam.id}-exam@formdost`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${toIcsDate(exam.dates.exam_date)}`,
+          `DTEND;VALUE=DATE:${nextDayIcsDate(exam.dates.exam_date)}`,
+          `SUMMARY:${escapeIcsText(`Exam Date: ${exam.title}`)}`,
+          `DESCRIPTION:${escapeIcsText(`Conducting Body: ${exam.conducting_body}`)}`,
+          ...(examUrl ? [`URL:${examUrl}`] : []),
           'END:VEVENT',
         );
       }
 
       lines.push('END:VCALENDAR');
-      return lines.join('\r\n');
+
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${exam.id}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
     }
 
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.ics-btn'));
-    for (const btn of buttons) {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.id || 'exam';
-        const ics = buildIcsContent({
-          id,
-          title: btn.dataset.title || 'Exam',
-          body: btn.dataset.body || '',
-          applyEnd: btn.dataset.applyEnd || '',
-          examDate: btn.dataset.examDate || 'TBA',
-          url: btn.dataset.url || '',
+    const dataEl = document.getElementById('calendar-exams-data');
+    const exams: ExamRecord[] = dataEl?.textContent ? JSON.parse(dataEl.textContent) : [];
+
+    // Build lookup map: YYYY-MM-DD -> MilestoneEvent[]
+    const eventsByDate = new Map<string, MilestoneEvent[]>();
+    const milestoneTypes: MilestoneType[] = ['apply_start', 'apply_end', 'exam_date'];
+
+    for (const exam of exams) {
+      for (const type of milestoneTypes) {
+        const dateStr = exam.dates[type];
+        if (!isIsoDate(dateStr)) continue;
+        const list = eventsByDate.get(dateStr) ?? [];
+        list.push({
+          type,
+          label: MILESTONE_META[type].label,
+          date: dateStr,
+          exam,
+        });
+        eventsByDate.set(dateStr, list);
+      }
+    }
+
+    const now = new Date();
+    const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+
+    let viewYear = now.getFullYear();
+    let viewMonth = now.getMonth(); // 0-indexed
+    let selectedIso = todayIso;
+
+    const monthLabelEl = document.getElementById('calendar-month-label')!;
+    const gridEl = document.getElementById('calendar-grid')!;
+    const prevBtn = document.getElementById('cal-prev-btn')!;
+    const todayBtn = document.getElementById('cal-today-btn')!;
+    const nextBtn = document.getElementById('cal-next-btn')!;
+    const selectedHeadingEl = document.getElementById('selected-date-heading')!;
+    const selectedTodayBadgeEl = document.getElementById('selected-today-badge')!;
+    const selectedEventsEl = document.getElementById('selected-date-events')!;
+    const toggleDeadlinesBtn = document.getElementById('toggle-deadlines-btn')!;
+    const toggleDeadlinesLabel = document.getElementById('toggle-deadlines-label')!;
+    const upcomingPanelEl = document.getElementById('upcoming-deadlines-panel')!;
+
+    function createActionLink(href: string, text: string, primary = false): HTMLAnchorElement {
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = text;
+      a.className = primary
+        ? 'inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-medium text-white bg-slate-900 rounded hover:bg-slate-800'
+        : 'inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100';
+      return a;
+    }
+
+    function createIcsButton(exam: ExamRecord): HTMLButtonElement {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Download .ics';
+      btn.className =
+        'inline-flex items-center justify-center px-2.5 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 rounded hover:bg-slate-100';
+      btn.addEventListener('click', () => downloadExamIcs(exam));
+      return btn;
+    }
+
+    function renderSelectedDateDetails(): void {
+      selectedHeadingEl.textContent = formatDisplayDate(selectedIso);
+      if (selectedIso === todayIso) {
+        selectedTodayBadgeEl.classList.remove('hidden');
+      } else {
+        selectedTodayBadgeEl.classList.add('hidden');
+      }
+
+      selectedEventsEl.replaceChildren();
+      const dayEvents = eventsByDate.get(selectedIso) ?? [];
+
+      if (dayEvents.length === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = 'py-6 text-center space-y-1.5';
+
+        const p1 = document.createElement('p');
+        p1.className = 'text-sm font-medium text-slate-700';
+        p1.textContent = 'No exam milestones on this date.';
+
+        const p2 = document.createElement('p');
+        p2.className = 'text-xs text-slate-500';
+        p2.textContent = 'Select a highlighted date or view all upcoming deadlines below.';
+
+        emptyBox.append(p1, p2);
+        selectedEventsEl.appendChild(emptyBox);
+        return;
+      }
+
+      for (const ev of dayEvents) {
+        const card = document.createElement('article');
+        card.className = 'border border-slate-200 rounded p-3 space-y-2.5 bg-white';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2 flex-wrap';
+
+        const typeBadge = document.createElement('span');
+        typeBadge.className = `inline-block px-2 py-0.5 text-[11px] font-semibold border rounded ${MILESTONE_META[ev.type].pillClass}`;
+        typeBadge.textContent = ev.label;
+
+        const catBadge = document.createElement('span');
+        catBadge.className = 'text-[11px] text-slate-500 font-medium';
+        catBadge.textContent = `${ev.exam.category} · ${ev.exam.state}`;
+
+        topRow.append(typeBadge, catBadge);
+
+        const titleEl = document.createElement('h4');
+        titleEl.className = 'text-sm font-semibold text-slate-900 leading-snug';
+        titleEl.textContent = ev.exam.title;
+
+        const bodyEl = document.createElement('p');
+        bodyEl.className = 'text-xs text-slate-600';
+        bodyEl.textContent = ev.exam.conducting_body;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 pt-1';
+
+        if (ev.exam.links.official_notification_pdf) {
+          actions.appendChild(
+            createActionLink(ev.exam.links.official_notification_pdf, 'Official PDF'),
+          );
+        }
+        if (ev.exam.links.apply_online) {
+          actions.appendChild(createActionLink(ev.exam.links.apply_online, 'Apply Link', true));
+        }
+        actions.appendChild(createIcsButton(ev.exam));
+
+        card.append(topRow, titleEl, bodyEl, actions);
+        selectedEventsEl.appendChild(card);
+      }
+    }
+
+    function renderCalendar(): void {
+      const monthHeading = new Date(viewYear, viewMonth, 1).toLocaleDateString('en-IN', {
+        month: 'long',
+        year: 'numeric',
+      });
+      monthLabelEl.textContent = monthHeading;
+
+      gridEl.replaceChildren();
+
+      // Monday-first offset: JS getDay() returns 0 (Sun) .. 6 (Sat)
+      const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellYear = viewYear;
+        let cellMonth = viewMonth;
+        let cellDay = 0;
+        let isCurrentMonth = true;
+
+        if (i < startOffset) {
+          isCurrentMonth = false;
+          cellMonth = viewMonth - 1;
+          if (cellMonth < 0) {
+            cellMonth = 11;
+            cellYear -= 1;
+          }
+          cellDay = daysInPrevMonth - startOffset + i + 1;
+        } else if (i >= startOffset + daysInMonth) {
+          isCurrentMonth = false;
+          cellMonth = viewMonth + 1;
+          if (cellMonth > 11) {
+            cellMonth = 0;
+            cellYear += 1;
+          }
+          cellDay = i - (startOffset + daysInMonth) + 1;
+        } else {
+          cellDay = i - startOffset + 1;
+        }
+
+        const iso = toIsoDate(cellYear, cellMonth, cellDay);
+        const dayEvents = eventsByDate.get(iso) ?? [];
+        const isToday = iso === todayIso;
+        const isSelected = iso === selectedIso;
+
+        const cellBtn = document.createElement('button');
+        cellBtn.type = 'button';
+        cellBtn.setAttribute('aria-label', `${formatDisplayDate(iso)}${dayEvents.length ? `, ${dayEvents.length} milestone(s)` : ''}`);
+        cellBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+        const baseClasses = [
+          'min-h-[72px]',
+          'sm:min-h-[84px]',
+          'p-1.5',
+          'sm:p-2',
+          'flex',
+          'flex-col',
+          'justify-between',
+          'text-left',
+          'focus:outline-none',
+          'focus-visible:ring-2',
+          'focus-visible:ring-slate-900',
+          'focus-visible:ring-inset',
+        ];
+
+        if (isSelected) {
+          baseClasses.push('bg-slate-100');
+        } else if (isCurrentMonth) {
+          baseClasses.push('bg-white', 'hover:bg-slate-50');
+        } else {
+          baseClasses.push('bg-slate-50', 'hover:bg-slate-100');
+        }
+
+        if (isToday) {
+          baseClasses.push('ring-2', 'ring-slate-900', 'ring-inset');
+        }
+
+        cellBtn.className = baseClasses.join(' ');
+
+        // Top row: date number + count badge if >1 events
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-start justify-between gap-1 w-full';
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(cellDay);
+        numSpan.className = [
+          'text-xs',
+          isToday || isSelected ? 'font-bold' : 'font-medium',
+          isCurrentMonth ? 'text-slate-900' : 'text-slate-400',
+        ].join(' ');
+        topRow.appendChild(numSpan);
+
+        if (dayEvents.length > 1) {
+          const countBadge = document.createElement('span');
+          countBadge.className =
+            'px-1 py-0.5 text-[10px] leading-none font-semibold rounded bg-slate-200 text-slate-800';
+          countBadge.textContent = String(dayEvents.length);
+          topRow.appendChild(countBadge);
+        }
+
+        cellBtn.appendChild(topRow);
+
+        // Bottom row: color-coded dots / compact pills
+        if (dayEvents.length > 0) {
+          const markersWrap = document.createElement('div');
+          markersWrap.className = 'flex flex-col gap-1 mt-1 w-full';
+
+          // Dots row for mobile/compact glance
+          const dotsRow = document.createElement('div');
+          dotsRow.className = 'flex flex-wrap items-center gap-1 sm:hidden';
+          for (const ev of dayEvents) {
+            const dot = document.createElement('span');
+            dot.className = `w-2 h-2 rounded-full ${MILESTONE_META[ev.type].dotClass}`;
+            dotsRow.appendChild(dot);
+          }
+          markersWrap.appendChild(dotsRow);
+
+          // Compact pills on sm+ screens (up to 2, or all if <=2)
+          const pillsCol = document.createElement('div');
+          pillsCol.className = 'hidden sm:flex flex-col gap-0.5 w-full';
+          for (const ev of dayEvents.slice(0, 2)) {
+            const pill = document.createElement('span');
+            pill.className = `truncate px-1 py-0.5 text-[10px] leading-tight font-medium border rounded ${MILESTONE_META[ev.type].pillClass}`;
+            pill.textContent = ev.label;
+            pillsCol.appendChild(pill);
+          }
+          if (dayEvents.length > 2) {
+            const more = document.createElement('span');
+            more.className = 'text-[10px] font-medium text-slate-600 px-0.5';
+            more.textContent = `+${dayEvents.length - 2} more`;
+            pillsCol.appendChild(more);
+          }
+          markersWrap.appendChild(pillsCol);
+
+          cellBtn.appendChild(markersWrap);
+        }
+
+        cellBtn.addEventListener('click', () => {
+          selectedIso = iso;
+          if (!isCurrentMonth) {
+            viewYear = cellYear;
+            viewMonth = cellMonth;
+          }
+          renderCalendar();
+          renderSelectedDateDetails();
         });
 
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `${id}.ics`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-      });
+        gridEl.appendChild(cellBtn);
+      }
     }
+
+    function renderUpcomingDeadlines(): void {
+      upcomingPanelEl.replaceChildren();
+      const upcoming = exams.filter((e) => !isIsoDate(e.dates.apply_end) || e.dates.apply_end >= todayIso);
+      const list = upcoming.length > 0 ? upcoming : exams;
+
+      toggleDeadlinesLabel.textContent = `View All Upcoming Deadlines (${list.length})`;
+
+      for (const exam of list) {
+        const card = document.createElement('article');
+        card.className = 'border border-slate-200 rounded-md p-3.5 bg-white space-y-2.5';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2';
+
+        const info = document.createElement('div');
+        const title = document.createElement('h4');
+        title.className = 'text-sm font-semibold text-slate-900';
+        title.textContent = exam.title;
+
+        const sub = document.createElement('p');
+        sub.className = 'text-xs text-slate-600 mt-0.5';
+        sub.textContent = `${exam.conducting_body} · ${exam.category} (${exam.state})`;
+
+        info.append(title, sub);
+        header.appendChild(info);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap items-center gap-2 shrink-0';
+        if (exam.links.official_notification_pdf) {
+          actions.appendChild(createActionLink(exam.links.official_notification_pdf, 'Official PDF'));
+        }
+        if (exam.links.apply_online) {
+          actions.appendChild(createActionLink(exam.links.apply_online, 'Apply Link', true));
+        }
+        actions.appendChild(createIcsButton(exam));
+        header.appendChild(actions);
+
+        const datesRow = document.createElement('div');
+        datesRow.className = 'grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-xs';
+
+        const cols: { label: string; value: string; dot: string }[] = [
+          { label: 'Apply Start', value: exam.dates.apply_start, dot: 'bg-amber-500' },
+          { label: 'Last Date', value: exam.dates.apply_end, dot: 'bg-red-600' },
+          { label: 'Exam Date', value: exam.dates.exam_date, dot: 'bg-blue-600' },
+        ];
+
+        for (const col of cols) {
+          const box = document.createElement('div');
+          const dt = document.createElement('div');
+          dt.className = 'text-slate-500 flex items-center gap-1';
+          const dot = document.createElement('span');
+          dot.className = `w-2 h-2 rounded-full ${col.dot} inline-block`;
+          const lbl = document.createElement('span');
+          lbl.textContent = col.label;
+          dt.append(dot, lbl);
+
+          const dd = document.createElement('div');
+          dd.className = 'font-medium text-slate-900 mt-0.5';
+          dd.textContent = formatShortDate(col.value);
+
+          box.append(dt, dd);
+          datesRow.appendChild(box);
+        }
+
+        card.append(header, datesRow);
+        upcomingPanelEl.appendChild(card);
+      }
+    }
+
+    prevBtn.addEventListener('click', () => {
+      viewMonth -= 1;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear -= 1;
+      }
+      renderCalendar();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      viewMonth += 1;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear += 1;
+      }
+      renderCalendar();
+    });
+
+    todayBtn.addEventListener('click', () => {
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      selectedIso = todayIso;
+      renderCalendar();
+      renderSelectedDateDetails();
+    });
+
+    toggleDeadlinesBtn.addEventListener('click', () => {
+      const isHidden = upcomingPanelEl.classList.contains('hidden');
+      if (isHidden) {
+        upcomingPanelEl.classList.remove('hidden');
+        toggleDeadlinesBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        upcomingPanelEl.classList.add('hidden');
+        toggleDeadlinesBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    renderCalendar();
+    renderSelectedDateDetails();
+    renderUpcomingDeadlines();
   </script>
 </BaseLayout>
