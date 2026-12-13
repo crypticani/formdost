@@ -1,0 +1,26 @@
+{
+  "id": "ssc-cgl-2026",
+  "title": "Combined Graduate Level Examination (CGL) 2026",
+  "conducting_body": "Staff Selection Commission (SSC)",
+  "category": "SSC",
+  "state": "All India",
+  "vacancies": 17727,
+  "qualification": "Bachelor's Degree in any discipline",
+  "age_limit": {
+    "min": 18,
+    "max": 32,
+    "cutoff_date": "2026-08-01"
+  },
+  "dates": {
+    "notification": "2026-11-18",
+    "apply_start": "2026-11-18",
+    "apply_end": "2026-12-16",
+    "exam_date": "2027-02-10"
+  },
+  "links": {
+    "official_notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2026.pdf",
+    "apply_online": "https://ssc.gov.in/login",
+    "official_portal": "https://ssc.gov.in/"
+  },
+  "status": "active"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "upsc-cse-2027",
+  "title": "Civil Services (Preliminary) Examination 2027",
+  "conducting_body": "Union Public Service Commission (UPSC)",
+  "category": "UPSC",
+  "state": "All India",
+  "vacancies": 1056,
+  "qualification": "Bachelor's Degree in any discipline",
+  "age_limit": {
+    "min": 21,
+    "max": 32,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2027-01-14",
+    "apply_start": "2027-01-14",
+    "apply_end": "2027-02-03",
+    "exam_date": "2027-05-23"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsc.gov.in/sites/default/files/Notif-CSP-2027-engl.pdf",
+    "apply_online": "https://upsconline.nic.in/",
+    "official_portal": "https://upsc.gov.in/"
+  },
+  "status": "upcoming"
+}

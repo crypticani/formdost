@@ -1,0 +1,26 @@
+{
+  "id": "rrb-ntpc-2026",
+  "title": "RRB Non-Technical Popular Categories (NTPC) Graduate Level 2026",
+  "conducting_body": "Railway Recruitment Boards (RRB)",
+  "category": "Railway",
+  "state": "All India",
+  "vacancies": 8113,
+  "qualification": "University Degree or equivalent",
+  "age_limit": {
+    "min": 18,
+    "max": 36,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-11-28",
+    "apply_start": "2026-11-30",
+    "apply_end": "2026-12-28",
+    "exam_date": "2027-03-15"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.rrbapply.gov.in/assets/forms/CEN_05_2026_NTPC_Graduate.pdf",
+    "apply_online": "https://www.rrbapply.gov.in/",
+    "official_portal": "https://www.rrbcdg.gov.in/"
+  },
+  "status": "active"
+}

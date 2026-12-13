@@ -1,0 +1,26 @@
+{
+  "id": "uppsc-pcs-2026",
+  "title": "Combined State / Upper Subordinate Services (PCS) Examination 2026",
+  "conducting_body": "Uttar Pradesh Public Service Commission (UPPSC)",
+  "category": "State PSC",
+  "state": "Uttar Pradesh",
+  "vacancies": 450,
+  "qualification": "Bachelor's Degree from a recognized university",
+  "age_limit": {
+    "min": 21,
+    "max": 40,
+    "cutoff_date": "2026-07-01"
+  },
+  "dates": {
+    "notification": "2026-11-22",
+    "apply_start": "2026-11-22",
+    "apply_end": "2026-12-22",
+    "exam_date": "2027-03-07"
+  },
+  "links": {
+    "official_notification_pdf": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagk=",
+    "apply_online": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+    "official_portal": "https://uppsc.up.nic.in/"
+  },
+  "status": "active"
+}

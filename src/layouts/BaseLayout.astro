@@ -1,0 +1,92 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '100% browser-local exam tools, calendar, and certificate utilities.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navLinks = [
+  { label: 'Exams', href: `${base}/` },
+  { label: 'Calendar', href: `${base}/calendar` },
+  { label: 'Certificates', href: `${base}/certificates` },
+  { label: 'Tools', href: `${base}/tools` },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self';"
+    />
+    <meta name="description" content={description} />
+    <title>{title} | FormDost</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-white text-slate-900 font-sans antialiased">
+    <header class="border-b border-slate-200 bg-white">
+      <nav
+        aria-label="Primary"
+        class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4"
+      >
+        <a
+          href={`${base}/`}
+          class="text-base font-semibold tracking-tight text-slate-900 hover:text-slate-700"
+        >
+          FormDost
+        </a>
+        <div class="flex items-center gap-5 sm:gap-6 text-sm">
+          {
+            navLinks.map((link) => {
+              const normalizedHref = link.href.replace(/\/$/, '') || '/';
+              const isActive = currentPath === normalizedHref;
+              return (
+                <a
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  class:list={[
+                    'hover:text-slate-900',
+                    isActive
+                      ? 'font-semibold text-slate-900 underline underline-offset-4'
+                      : 'text-slate-600',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              );
+            })
+          }
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-6 w-full flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div
+        class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-600"
+      >
+        <p>100% browser-local tools. Zero ads. Zero tracking.</p>
+        <a
+          href="https://github.com/crypticani/formdost"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-slate-700 hover:text-slate-900 underline underline-offset-2"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

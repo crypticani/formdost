@@ -1,0 +1,19 @@
+{
+  "name": "formdost",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate.mjs && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.2",
+    "astro": "^4.16.18",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^3.4.17",
+    "zod": "^3.24.1"
+  }
+}
