@@ -1,29 +1,29 @@
 [
   {
     "id": "ssc-photo",
-    "label": "SSC Photo (3.5 × 4.5 cm)",
+    "label": "SSC / Standard Govt Photo (3.5 × 4.5 cm)",
     "exam": "SSC",
     "type": "photo",
     "width": 413,
     "height": 531,
     "minKB": 20,
     "maxKB": 50,
-    "note": "3.5 × 4.5 cm at 300 DPI · 20–50 KB JPG"
+    "note": "3.5 × 4.5 cm · 413 × 531 px · 20–50 KB JPG"
   },
   {
-    "id": "ssc-signature",
-    "label": "SSC Signature (4.0 × 2.0 cm)",
+    "id": "ssc-sign",
+    "label": "SSC / Standard Signature (4.0 × 2.0 cm)",
     "exam": "SSC",
     "type": "signature",
     "width": 472,
     "height": 236,
     "minKB": 10,
     "maxKB": 20,
-    "note": "4.0 × 2.0 cm at 300 DPI · 10–20 KB JPG"
+    "note": "4.0 × 2.0 cm · 472 × 236 px · 10–20 KB JPG"
   },
   {
     "id": "upsc-photo",
-    "label": "UPSC Photo (500 × 500 px)",
+    "label": "UPSC / NDA / CDS Photo (500 × 500 px)",
     "exam": "UPSC",
     "type": "photo",
     "width": 500,
@@ -33,8 +33,8 @@
     "note": "500 × 500 px · 20–300 KB JPG"
   },
   {
-    "id": "upsc-signature",
-    "label": "UPSC Signature (500 × 200 px)",
+    "id": "upsc-sign",
+    "label": "UPSC / NDA / CDS Signature (500 × 200 px)",
     "exam": "UPSC",
     "type": "signature",
     "width": 500,
@@ -45,8 +45,8 @@
   },
   {
     "id": "ibps-photo",
-    "label": "IBPS Photo (200 × 230 px)",
-    "exam": "IBPS",
+    "label": "Banking (IBPS / SBI / RBI) Photo (200 × 230 px)",
+    "exam": "Banking",
     "type": "photo",
     "width": 200,
     "height": 230,
@@ -55,9 +55,9 @@
     "note": "200 × 230 px · 20–50 KB JPG"
   },
   {
-    "id": "ibps-signature",
-    "label": "IBPS Signature (140 × 60 px)",
-    "exam": "IBPS",
+    "id": "ibps-sign",
+    "label": "Banking Signature (140 × 60 px)",
+    "exam": "Banking",
     "type": "signature",
     "width": 140,
     "height": 60,
@@ -66,19 +66,30 @@
     "note": "140 × 60 px · 10–20 KB JPG"
   },
   {
-    "id": "ibps-thumb",
-    "label": "IBPS Left Thumb (240 × 240 px)",
-    "exam": "IBPS",
-    "type": "thumb",
+    "id": "rrb-photo",
+    "label": "Railway (RRB) Photo (240 × 320 px)",
+    "exam": "Railway",
+    "type": "photo",
     "width": 240,
-    "height": 240,
+    "height": 320,
     "minKB": 20,
     "maxKB": 50,
-    "note": "240 × 240 px · 20–50 KB JPG"
+    "note": "240 × 320 px · 20–50 KB JPG"
+  },
+  {
+    "id": "gate-photo",
+    "label": "GATE / Engineering Photo (480 × 640 px)",
+    "exam": "GATE",
+    "type": "photo",
+    "width": 480,
+    "height": 640,
+    "minKB": 5,
+    "maxKB": 200,
+    "note": "480 × 640 px · 5–200 KB JPG"
   },
   {
     "id": "custom",
-    "label": "Custom Dimensions & Size",
+    "label": "Custom Dimensions & KB",
     "exam": "Custom",
     "type": "custom",
     "width": 300,

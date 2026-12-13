@@ -106,12 +106,22 @@ function getDaysRemaining(isoDate: string): number {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 function getPresetSlug(category: string): string {
-  const map: Record<string, string> = {
-    UPSC: 'upsc',
-    SSC: 'ssc',
-    Banking: 'ibps',
-  };
-  return map[category] || 'custom';
+  const normalized = category.trim().toLowerCase();
+  if (normalized === 'upsc' || normalized === 'defence') return 'upsc-photo';
+  if (normalized === 'banking') return 'ibps-photo';
+  if (normalized === 'railway') return 'rrb-photo';
+  if (normalized === 'engineering & gate') return 'gate-photo';
+  if (
+    normalized === 'ssc' ||
+    normalized === 'teaching' ||
+    normalized === 'post office' ||
+    normalized === 'secretariat & parliament' ||
+    normalized === 'state psc' ||
+    normalized === 'psu'
+  ) {
+    return 'ssc-photo';
+  }
+  return 'ssc-photo';
 }
 
 const examRows = exams.map((exam) => {

@@ -651,7 +651,17 @@ import presets from '../../data/presets.json';
       }
     }
 
+    function syncPresetInputs(presetId: string) {
+      const selected = presets.find((p) => p.id === presetId);
+      if (!selected || selected.id === 'custom') return;
+      customWidth.value = String(selected.width);
+      customHeight.value = String(selected.height);
+      customMinKb.value = String(selected.minKB);
+      customMaxKb.value = String(selected.maxKB);
+    }
+
     presetSelect.addEventListener('change', () => {
+      syncPresetInputs(presetSelect.value);
       updateUiVisibility();
       runProcessing();
     });
@@ -665,11 +675,15 @@ import presets from '../../data/presets.json';
         presets.find((p) => p.id.toLowerCase() === initialPresetParam) ||
         presets.find((p) => p.id.toLowerCase() === `${initialPresetParam}-photo`) ||
         presets.find((p) => p.exam.toLowerCase() === initialPresetParam);
-      if (matchedPreset) {
+      if (
+        matchedPreset &&
+        Array.from(presetSelect.options).some((opt) => opt.value === matchedPreset.id)
+      ) {
         presetSelect.value = matchedPreset.id;
-        updateUiVisibility();
+        syncPresetInputs(matchedPreset.id);
       }
     }
+    updateUiVisibility();
 
     for (const el of [customWidth, customHeight, customMinKb, customMaxKb]) {
       el.addEventListener('input', () => {
