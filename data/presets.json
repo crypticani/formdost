@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ssc-photo",
+    "label": "SSC Photo (3.5 × 4.5 cm)",
+    "exam": "SSC",
+    "type": "photo",
+    "width": 413,
+    "height": 531,
+    "minKB": 20,
+    "maxKB": 50,
+    "note": "3.5 × 4.5 cm at 300 DPI · 20–50 KB JPG"
+  },
+  {
+    "id": "ssc-signature",
+    "label": "SSC Signature (4.0 × 2.0 cm)",
+    "exam": "SSC",
+    "type": "signature",
+    "width": 472,
+    "height": 236,
+    "minKB": 10,
+    "maxKB": 20,
+    "note": "4.0 × 2.0 cm at 300 DPI · 10–20 KB JPG"
+  },
+  {
+    "id": "upsc-photo",
+    "label": "UPSC Photo (500 × 500 px)",
+    "exam": "UPSC",
+    "type": "photo",
+    "width": 500,
+    "height": 500,
+    "minKB": 20,
+    "maxKB": 300,
+    "note": "500 × 500 px · 20–300 KB JPG"
+  },
+  {
+    "id": "upsc-signature",
+    "label": "UPSC Signature (500 × 200 px)",
+    "exam": "UPSC",
+    "type": "signature",
+    "width": 500,
+    "height": 200,
+    "minKB": 20,
+    "maxKB": 300,
+    "note": "500 × 200 px · 20–300 KB JPG"
+  },
+  {
+    "id": "ibps-photo",
+    "label": "IBPS Photo (200 × 230 px)",
+    "exam": "IBPS",
+    "type": "photo",
+    "width": 200,
+    "height": 230,
+    "minKB": 20,
+    "maxKB": 50,
+    "note": "200 × 230 px · 20–50 KB JPG"
+  },
+  {
+    "id": "ibps-signature",
+    "label": "IBPS Signature (140 × 60 px)",
+    "exam": "IBPS",
+    "type": "signature",
+    "width": 140,
+    "height": 60,
+    "minKB": 10,
+    "maxKB": 20,
+    "note": "140 × 60 px · 10–20 KB JPG"
+  },
+  {
+    "id": "ibps-thumb",
+    "label": "IBPS Left Thumb (240 × 240 px)",
+    "exam": "IBPS",
+    "type": "thumb",
+    "width": 240,
+    "height": 240,
+    "minKB": 20,
+    "maxKB": 50,
+    "note": "240 × 240 px · 20–50 KB JPG"
+  },
+  {
+    "id": "custom",
+    "label": "Custom Dimensions & Size",
+    "exam": "Custom",
+    "type": "custom",
+    "width": 300,
+    "height": 400,
+    "minKB": 10,
+    "maxKB": 100,
+    "note": "Set your own pixel dimensions and KB limit"
+  }
+]

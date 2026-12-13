@@ -1,20 +1,393 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import presets from '../../data/presets.json';
 ---
 
-<BaseLayout title="Tools">
-  <section class="space-y-4">
-    <div class="border-b border-slate-200 pb-4">
-      <h1 class="text-xl font-semibold text-slate-900">Tools</h1>
-      <p class="mt-1 text-sm text-slate-600">
-        Browser-local photo, signature, and PDF utilities for form submissions.
-      </p>
+<BaseLayout
+  title="Tools"
+  description="Browser-local photo, signature, and thumb impression resizer for government exam forms."
+>
+  <section class="space-y-6">
+    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-xl font-semibold text-slate-900">Image Resizer</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Resize photos, signatures, and thumb impressions to exact exam specifications.
+        </p>
+      </div>
+      <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded self-start sm:self-auto">
+        Processed locally in your browser — your photo never leaves your device.
+      </span>
     </div>
 
-    <div class="border border-slate-200 rounded-md p-6 bg-white">
-      <p class="text-sm text-slate-600">
-        Client-side image resizer and PDF tools will be added here in the next phase.
-      </p>
+    <div class="space-y-4">
+      <!-- Step 1: Pick Preset -->
+      <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-900">
+            1. Pick Preset
+          </h2>
+          <span id="preset-spec" class="text-xs text-slate-600">
+            {presets[0].note}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="preset-select" class="block text-xs font-medium text-slate-700 mb-1">
+              Exam &amp; Document Type
+            </label>
+            <select
+              id="preset-select"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            >
+              {
+                presets.map((preset) => (
+                  <option value={preset.id}>{preset.label}</option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <label class="inline-flex items-center gap-2 text-sm text-slate-800 cursor-pointer select-none h-9">
+              <input
+                id="dop-toggle"
+                type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+              />
+              <span>Add Name &amp; Date of Photo (DOP) Strip</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Custom Dimensions & KB (shown only for Custom preset) -->
+        <div
+          id="custom-fields"
+          class="hidden grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-200"
+        >
+          <div>
+            <label for="custom-width" class="block text-xs font-medium text-slate-700 mb-1">
+              Width (px)
+            </label>
+            <input
+              id="custom-width"
+              type="number"
+              min="20"
+              max="3000"
+              value="300"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+          <div>
+            <label for="custom-height" class="block text-xs font-medium text-slate-700 mb-1">
+              Height (px)
+            </label>
+            <input
+              id="custom-height"
+              type="number"
+              min="20"
+              max="3000"
+              value="400"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+          <div>
+            <label for="custom-min-kb" class="block text-xs font-medium text-slate-700 mb-1">
+              Min Size (KB)
+            </label>
+            <input
+              id="custom-min-kb"
+              type="number"
+              min="1"
+              max="5000"
+              value="10"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+          <div>
+            <label for="custom-max-kb" class="block text-xs font-medium text-slate-700 mb-1">
+              Max Size (KB)
+            </label>
+            <input
+              id="custom-max-kb"
+              type="number"
+              min="5"
+              max="5000"
+              value="100"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+        </div>
+
+        <!-- DOP Strip Inputs (shown when checkbox is checked) -->
+        <div
+          id="dop-fields"
+          class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-200"
+        >
+          <div>
+            <label for="dop-name" class="block text-xs font-medium text-slate-700 mb-1">
+              Candidate Name (printed in bold)
+            </label>
+            <input
+              id="dop-name"
+              type="text"
+              placeholder="e.g. RAHUL KUMAR"
+              maxlength="40"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+          <div>
+            <label for="dop-date" class="block text-xs font-medium text-slate-700 mb-1">
+              Date of Photo (DOP)
+            </label>
+            <input
+              id="dop-date"
+              type="text"
+              placeholder="e.g. 13-12-2026"
+              maxlength="20"
+              class="w-full h-9 px-2.5 text-sm bg-white border border-slate-300 rounded text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Upload File -->
+      <div class="border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-3">
+        <h2 class="text-sm font-semibold text-slate-900">2. Upload File</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <input
+            id="image-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-slate-300 file:text-xs file:font-medium file:bg-slate-50 file:text-slate-800 hover:file:bg-slate-100 cursor-pointer"
+          />
+        </div>
+        <p class="text-xs text-slate-500">
+          Accepts JPG, PNG, or WebP. Transparent backgrounds are automatically filled with white.
+        </p>
+        <p id="error-message" class="hidden text-xs font-medium text-red-700"></p>
+      </div>
+
+      <!-- Step 3: Preview & Download -->
+      <div
+        id="preview-section"
+        class="hidden border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h2 class="text-sm font-semibold text-slate-900">
+            3. Preview &amp; Download JPG
+          </h2>
+          <a
+            id="download-link"
+            href="#"
+            download="formdost-resized.jpg"
+            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-slate-900 border border-slate-900 rounded hover:bg-slate-800"
+          >
+            Download JPG
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-slate-200 rounded p-3 bg-slate-50 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-700 uppercase tracking-wide">Original</span>
+              <span id="original-meta" class="text-slate-600"></span>
+            </div>
+            <div class="h-56 flex items-center justify-center bg-white border border-slate-200 rounded overflow-hidden p-2">
+              <img
+                id="original-preview"
+                alt="Original uploaded preview"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded p-3 bg-slate-50 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-900 uppercase tracking-wide">Output JPG</span>
+              <span id="output-meta" class="font-medium text-slate-900"></span>
+            </div>
+            <div class="h-56 flex items-center justify-center bg-white border border-slate-200 rounded overflow-hidden p-2">
+              <img
+                id="output-preview"
+                alt="Resized JPG preview"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p id="size-status" class="text-xs"></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <script define:vars={{ presetsData: presets }} is:inline>
+    window.__FORMDOST_PRESETS__ = presetsData;
+  </script>
+
+  <script>
+    import { processImage } from '../lib/image-tools';
+
+    interface Preset {
+      id: string;
+      label: string;
+      exam: string;
+      type: string;
+      width: number;
+      height: number;
+      minKB: number;
+      maxKB: number;
+      note: string;
+    }
+
+    const presets = (window as unknown as { __FORMDOST_PRESETS__: Preset[] })
+      .__FORMDOST_PRESETS__;
+
+    const presetSelect = document.getElementById('preset-select') as HTMLSelectElement;
+    const presetSpec = document.getElementById('preset-spec') as HTMLSpanElement;
+    const customFields = document.getElementById('custom-fields') as HTMLDivElement;
+    const customWidth = document.getElementById('custom-width') as HTMLInputElement;
+    const customHeight = document.getElementById('custom-height') as HTMLInputElement;
+    const customMinKb = document.getElementById('custom-min-kb') as HTMLInputElement;
+    const customMaxKb = document.getElementById('custom-max-kb') as HTMLInputElement;
+
+    const dopToggle = document.getElementById('dop-toggle') as HTMLInputElement;
+    const dopFields = document.getElementById('dop-fields') as HTMLDivElement;
+    const dopName = document.getElementById('dop-name') as HTMLInputElement;
+    const dopDate = document.getElementById('dop-date') as HTMLInputElement;
+
+    const imageInput = document.getElementById('image-input') as HTMLInputElement;
+    const errorMessage = document.getElementById('error-message') as HTMLParagraphElement;
+
+    const previewSection = document.getElementById('preview-section') as HTMLDivElement;
+    const originalPreview = document.getElementById('original-preview') as HTMLImageElement;
+    const outputPreview = document.getElementById('output-preview') as HTMLImageElement;
+    const originalMeta = document.getElementById('original-meta') as HTMLSpanElement;
+    const outputMeta = document.getElementById('output-meta') as HTMLSpanElement;
+    const sizeStatus = document.getElementById('size-status') as HTMLParagraphElement;
+    const downloadLink = document.getElementById('download-link') as HTMLAnchorElement;
+
+    let currentFile: File | null = null;
+    let currentOriginalUrl: string | null = null;
+    let currentOutputUrl: string | null = null;
+
+    function getActiveConfig() {
+      const selected =
+        presets.find((p) => p.id === presetSelect.value) || presets[0];
+
+      if (selected.id === 'custom') {
+        return {
+          id: 'custom',
+          width: Math.max(20, Number(customWidth.value) || 300),
+          height: Math.max(20, Number(customHeight.value) || 400),
+          minKB: Math.max(1, Number(customMinKb.value) || 10),
+          maxKB: Math.max(5, Number(customMaxKb.value) || 100),
+          note: `${customWidth.value || 300} × ${customHeight.value || 400} px · ${customMinKb.value || 10}–${customMaxKb.value || 100} KB JPG`,
+        };
+      }
+
+      return selected;
+    }
+
+    function updateUiVisibility() {
+      const isCustom = presetSelect.value === 'custom';
+      customFields.classList.toggle('hidden', !isCustom);
+      customFields.classList.toggle('grid', isCustom);
+
+      const showDop = dopToggle.checked;
+      dopFields.classList.toggle('hidden', !showDop);
+      dopFields.classList.toggle('grid', showDop);
+
+      const cfg = getActiveConfig();
+      presetSpec.textContent = cfg.note;
+    }
+
+    async function runProcessing() {
+      if (!currentFile) return;
+
+      errorMessage.classList.add('hidden');
+      errorMessage.textContent = '';
+
+      const cfg = getActiveConfig();
+
+      try {
+        const result = await processImage(currentFile, {
+          width: cfg.width,
+          height: cfg.height,
+          minKB: cfg.minKB,
+          maxKB: cfg.maxKB,
+          dopStrip: {
+            enabled: dopToggle.checked,
+            name: dopName.value,
+            dateOfPhoto: dopDate.value,
+          },
+        });
+
+        if (currentOriginalUrl) URL.revokeObjectURL(currentOriginalUrl);
+        if (currentOutputUrl) URL.revokeObjectURL(currentOutputUrl);
+
+        currentOriginalUrl = URL.createObjectURL(currentFile);
+        currentOutputUrl = result.url;
+
+        originalPreview.src = currentOriginalUrl;
+        outputPreview.src = currentOutputUrl;
+
+        originalMeta.textContent = `${result.originalWidth} × ${result.originalHeight} px · ${result.originalSizeKB} KB`;
+        outputMeta.textContent = `${result.width} × ${result.height} px · ${result.sizeKB} KB`;
+
+        downloadLink.href = currentOutputUrl;
+        downloadLink.download = `${cfg.id}-formdost.jpg`;
+
+        if (result.sizeKB > cfg.maxKB) {
+          sizeStatus.textContent = `Warning: Output (${result.sizeKB} KB) exceeds ${cfg.maxKB} KB even at lowest quality.`;
+          sizeStatus.className = 'text-xs font-medium text-amber-800';
+        } else if (result.sizeKB < cfg.minKB) {
+          sizeStatus.textContent = `Note: Output (${result.sizeKB} KB) is below ${cfg.minKB} KB minimum at max quality.`;
+          sizeStatus.className = 'text-xs font-medium text-amber-800';
+        } else {
+          sizeStatus.textContent = `Within target range (${cfg.minKB}–${cfg.maxKB} KB).`;
+          sizeStatus.className = 'text-xs font-medium text-emerald-700';
+        }
+
+        previewSection.classList.remove('hidden');
+      } catch (err) {
+        errorMessage.textContent =
+          err instanceof Error ? err.message : 'Failed to process image.';
+        errorMessage.classList.remove('hidden');
+      }
+    }
+
+    presetSelect.addEventListener('change', () => {
+      updateUiVisibility();
+      runProcessing();
+    });
+
+    for (const el of [customWidth, customHeight, customMinKb, customMaxKb]) {
+      el.addEventListener('input', () => {
+        updateUiVisibility();
+        runProcessing();
+      });
+    }
+
+    dopToggle.addEventListener('change', () => {
+      updateUiVisibility();
+      runProcessing();
+    });
+
+    for (const el of [dopName, dopDate]) {
+      el.addEventListener('input', () => {
+        runProcessing();
+      });
+    }
+
+    imageInput.addEventListener('change', () => {
+      const file = imageInput.files?.[0] || null;
+      if (!file) return;
+      currentFile = file;
+      runProcessing();
+    });
+
+    updateUiVisibility();
+  </script>
 </BaseLayout>
