@@ -1,4 +1,4 @@
-const CACHE_NAME = 'formdost-v2';
+const CACHE_NAME = 'formdost-v3';
 const CORE_ASSETS = [
   '/',
   '/tools',

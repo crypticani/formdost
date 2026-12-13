@@ -686,7 +686,9 @@ const examRows = exams.map((exam) => {
           matchesStatus &&
           matchesSaved;
 
+        row.hidden = !isVisible;
         row.classList.toggle('hidden', !isVisible);
+        row.style.display = isVisible ? '' : 'none';
         if (isVisible) visibleCount++;
       }
 
