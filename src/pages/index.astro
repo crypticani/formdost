@@ -129,11 +129,16 @@ const examRows = exams.map((exam) => {
     .join(' ')
     .toLowerCase();
 
+  const qualText = [exam.qualification, ...(exam.tags ?? [])]
+    .join(' ')
+    .toLowerCase();
+
   return {
     exam,
     daysLeft,
     isClosingSoon,
     searchBlob,
+    qualText,
     presetSlug: getPresetSlug(exam.category),
   };
 });
@@ -228,6 +233,64 @@ const examRows = exams.map((exam) => {
       </div>
     </form>
 
+    <!-- Qualification Quick-Filter Pills -->
+    <div
+      id="qual-pills"
+      class="flex flex-wrap items-center gap-2"
+      role="group"
+      aria-label="Filter by qualification"
+    >
+      <span class="text-xs font-medium text-slate-500 mr-1">Qualification:</span>
+      <button
+        type="button"
+        data-qual-filter="all"
+        aria-pressed="true"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-slate-900 text-white border-slate-900 transition-colors"
+      >
+        All
+      </button>
+      <button
+        type="button"
+        data-qual-filter="10th"
+        aria-pressed="false"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition-colors"
+      >
+        10th Pass
+      </button>
+      <button
+        type="button"
+        data-qual-filter="12th"
+        aria-pressed="false"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition-colors"
+      >
+        12th Pass
+      </button>
+      <button
+        type="button"
+        data-qual-filter="graduate"
+        aria-pressed="false"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition-colors"
+      >
+        Graduate
+      </button>
+      <button
+        type="button"
+        data-qual-filter="teaching"
+        aria-pressed="false"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition-colors"
+      >
+        B.Ed / Teaching
+      </button>
+      <button
+        type="button"
+        data-qual-filter="engineering"
+        aria-pressed="false"
+        class="qual-pill px-3 py-1 text-xs font-medium rounded-full border bg-white text-slate-700 border-slate-300 hover:bg-slate-100 transition-colors"
+      >
+        B.Tech / Diploma
+      </button>
+    </div>
+
     <!-- Exam List / Table -->
     <div class="border border-slate-200 rounded-md overflow-hidden bg-white">
       <table class="w-full text-left border-collapse">
@@ -241,11 +304,12 @@ const examRows = exams.map((exam) => {
         </thead>
         <tbody id="exam-list" class="divide-y divide-slate-200 text-sm">
           {
-            examRows.map(({ exam, daysLeft, isClosingSoon, searchBlob, presetSlug }) => (
+            examRows.map(({ exam, daysLeft, isClosingSoon, searchBlob, qualText, presetSlug }) => (
               <tr
                 class="exam-row block md:table-row p-4 md:p-0 hover:bg-slate-50/70"
                 data-id={exam.id}
                 data-search={searchBlob}
+                data-qual={qualText}
                 data-category={exam.category}
                 data-state={exam.state}
                 data-status={exam.status}
@@ -389,8 +453,10 @@ const examRows = exams.map((exam) => {
     const emptyState = document.getElementById('empty-state');
     const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('.exam-row'));
     const saveButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.save-exam-btn'));
+    const qualPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.qual-pill'));
 
     let savedOnly = false;
+    let activeQual = 'all';
 
     function loadSavedIds(): Set<string> {
       try {
@@ -440,6 +506,61 @@ const examRows = exams.map((exam) => {
       }
     }
 
+    function matchesQualification(qualText: string, filterKey: string): boolean {
+      if (filterKey === 'all') return true;
+      if (filterKey === '10th') {
+        return qualText.includes('10th') || qualText.includes('matriculation');
+      }
+      if (filterKey === '12th') {
+        return (
+          qualText.includes('12th') ||
+          qualText.includes('10+2') ||
+          qualText.includes('higher secondary') ||
+          qualText.includes('intermediate')
+        );
+      }
+      if (filterKey === 'graduate') {
+        return (
+          /(?<!under)graduate/.test(qualText) ||
+          qualText.includes('bachelor') ||
+          qualText.includes('university degree')
+        );
+      }
+      if (filterKey === 'teaching') {
+        return (
+          qualText.includes('b.ed') ||
+          qualText.includes('d.el.ed') ||
+          qualText.includes('ctet') ||
+          qualText.includes('tet') ||
+          qualText.includes('teaching')
+        );
+      }
+      if (filterKey === 'engineering') {
+        return (
+          qualText.includes('b.tech') ||
+          qualText.includes('b.e.') ||
+          qualText.includes('diploma') ||
+          qualText.includes('engineering') ||
+          qualText.includes('gate')
+        );
+      }
+      return true;
+    }
+
+    function syncQualPills() {
+      for (const pill of qualPills) {
+        const isActive = (pill.dataset.qualFilter || 'all') === activeQual;
+        pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        pill.classList.toggle('bg-slate-900', isActive);
+        pill.classList.toggle('text-white', isActive);
+        pill.classList.toggle('border-slate-900', isActive);
+        pill.classList.toggle('bg-white', !isActive);
+        pill.classList.toggle('text-slate-700', !isActive);
+        pill.classList.toggle('border-slate-300', !isActive);
+        pill.classList.toggle('hover:bg-slate-100', !isActive);
+      }
+    }
+
     function applyFilters() {
       const query = (searchInput?.value || '').trim().toLowerCase();
       const category = categorySelect?.value || '';
@@ -451,18 +572,25 @@ const examRows = exams.map((exam) => {
       for (const row of rows) {
         const rowId = row.dataset.id || '';
         const rowSearch = row.dataset.search || '';
+        const rowQual = row.dataset.qual || '';
         const rowCategory = row.dataset.category || '';
         const rowState = row.dataset.state || '';
         const rowStatus = row.dataset.status || '';
 
         const matchesSearch = !query || rowSearch.includes(query);
+        const matchesQual = matchesQualification(rowQual, activeQual);
         const matchesCategory = !category || rowCategory === category;
         const matchesState = !state || rowState === state;
         const matchesStatus = !status || rowStatus === status;
         const matchesSaved = !savedOnly || savedIds.has(rowId);
 
         const isVisible =
-          matchesSearch && matchesCategory && matchesState && matchesStatus && matchesSaved;
+          matchesSearch &&
+          matchesQual &&
+          matchesCategory &&
+          matchesState &&
+          matchesStatus &&
+          matchesSaved;
 
         row.classList.toggle('hidden', !isVisible);
         if (isVisible) visibleCount++;
@@ -498,6 +626,14 @@ const examRows = exams.map((exam) => {
       applyFilters();
     });
 
+    for (const pill of qualPills) {
+      pill.addEventListener('click', () => {
+        activeQual = pill.dataset.qualFilter || 'all';
+        syncQualPills();
+        applyFilters();
+      });
+    }
+
     searchInput?.addEventListener('input', applyFilters);
     categorySelect?.addEventListener('change', applyFilters);
     stateSelect?.addEventListener('change', applyFilters);
@@ -509,6 +645,8 @@ const examRows = exams.map((exam) => {
       if (stateSelect) stateSelect.value = '';
       if (statusSelect) statusSelect.value = '';
       savedOnly = false;
+      activeQual = 'all';
+      syncQualPills();
       syncSavedUi();
       applyFilters();
     });

@@ -1,0 +1,39 @@
+name: Report Broken Link or Outdated Date
+description: Report a dead official link, wrong deadline, or outdated exam status.
+title: "[Fix]: "
+labels: ["data-fix"]
+body:
+  - type: input
+    id: exam-id
+    attributes:
+      label: Exam Name or ID
+      placeholder: e.g., rrb-ntpc or RRB NTPC 2026
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Issue Type
+      options:
+        - Dead / Broken Official Link
+        - Outdated Last Date
+        - Incorrect Eligibility / Vacancies
+        - Duplicate Entry
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What needs to be updated?
+      description: Share the corrected date, link, or details.
+      placeholder: e.g., Apply end date was extended to 2027-01-15.
+    validations:
+      required: true
+  - type: input
+    id: corrected-url
+    attributes:
+      label: Corrected Official URL (if applicable)
+      placeholder: https://...
+    validations:
+      required: false

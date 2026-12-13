@@ -1,0 +1,74 @@
+name: Submit Missing Exam
+description: Suggest a central or state government exam notification to add to FormDost.
+title: "[Exam]: "
+labels: ["exam-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep FormDost up to date! No coding skills required—just fill in the details below from the official notification.
+  - type: input
+    id: exam-name
+    attributes:
+      label: Exam Name
+      description: Full name of the exam or recruitment drive.
+      placeholder: e.g., SSC CGL 2027, BPSC 72nd CCE
+    validations:
+      required: true
+  - type: input
+    id: conducting-body
+    attributes:
+      label: Conducting Body
+      description: Official commission, board, or organization.
+      placeholder: e.g., Staff Selection Commission (SSC)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - UPSC
+        - SSC
+        - Banking
+        - Railway
+        - Defence
+        - Teaching
+        - Engineering & GATE
+        - Post Office
+        - Secretariat & Parliament
+        - State PSC
+        - PSU
+    validations:
+      required: true
+  - type: input
+    id: state
+    attributes:
+      label: State
+      description: Enter "All India" for central exams or the specific state name.
+      placeholder: e.g., All India, Bihar, Uttar Pradesh
+    validations:
+      required: true
+  - type: input
+    id: apply-end
+    attributes:
+      label: Last Date to Apply
+      description: Use YYYY-MM-DD format if known, or "TBA".
+      placeholder: e.g., 2027-02-15
+    validations:
+      required: true
+  - type: input
+    id: official-url
+    attributes:
+      label: Official Notification URL
+      description: Direct link to the official .gov.in / .nic.in / .org.in notification PDF or portal.
+      placeholder: https://ssc.gov.in/...
+    validations:
+      required: true
+  - type: input
+    id: qualification
+    attributes:
+      label: Qualification / Eligibility (Optional)
+      placeholder: e.g., 10th Pass, 12th Pass, Graduate, B.Ed, B.Tech
+    validations:
+      required: false
