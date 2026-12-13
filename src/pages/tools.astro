@@ -210,14 +210,14 @@ import presets from '../../data/presets.json';
         <p id="error-message" class="hidden text-xs font-medium text-red-700"></p>
       </div>
 
-      <!-- Step 3: Preview & Download -->
+      <!-- Step 3: Crop, Preview & Download -->
       <div
         id="preview-section"
         class="hidden border border-slate-200 rounded-md p-4 sm:p-5 bg-white space-y-4"
       >
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h2 class="text-sm font-semibold text-slate-900">
-            3. Preview &amp; Download JPG
+            3. Crop, Preview &amp; Download JPG
           </h2>
           <a
             id="download-link"
@@ -227,6 +227,85 @@ import presets from '../../data/presets.json';
           >
             Download JPG
           </a>
+        </div>
+
+        <!-- Interactive Aspect-Ratio Cropper -->
+        <div class="border border-slate-200 rounded p-3 sm:p-4 bg-slate-50 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-800 uppercase tracking-wide">
+              Crop &amp; Frame (<span id="crop-aspect-label">413 &times; 531</span>)
+            </span>
+            <button
+              id="crop-reset"
+              type="button"
+              class="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-100"
+            >
+              Reset Crop
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="flex items-center justify-center bg-white border border-slate-200 rounded p-3 min-h-[220px]">
+              <canvas
+                id="crop-canvas"
+                class="max-w-full max-h-60 border border-slate-300 rounded-sm shadow-sm touch-none cursor-grab active:cursor-grabbing"
+              ></canvas>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-slate-700 mb-1">
+                  <label for="crop-zoom">Zoom</label>
+                  <span id="crop-zoom-val" class="tabular-nums text-slate-900">1.00&times;</span>
+                </div>
+                <input
+                  id="crop-zoom"
+                  type="range"
+                  min="1"
+                  max="2.5"
+                  step="0.05"
+                  value="1"
+                  class="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-slate-700 mb-1">
+                  <label for="crop-offset-x">Horizontal Offset (X)</label>
+                  <span id="crop-offset-x-val" class="tabular-nums text-slate-900">0%</span>
+                </div>
+                <input
+                  id="crop-offset-x"
+                  type="range"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  class="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-medium text-slate-700 mb-1">
+                  <label for="crop-offset-y">Vertical Offset (Y)</label>
+                  <span id="crop-offset-y-val" class="tabular-nums text-slate-900">0%</span>
+                </div>
+                <input
+                  id="crop-offset-y"
+                  type="range"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  class="w-full accent-slate-900 cursor-pointer"
+                />
+              </div>
+
+              <p class="text-xs text-slate-500">
+                Drag the preview or use the sliders to center your face without stretching.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -494,7 +573,7 @@ import presets from '../../data/presets.json';
   </script>
 
   <script>
-    import { processImage } from '../lib/image-tools';
+    import { drawCroppedImage, loadImage, processImage } from '../lib/image-tools';
     import { imagesToPdf, mergePdfs } from '../lib/pdf-tools';
 
     // --- Tab Switching ---
@@ -561,9 +640,21 @@ import presets from '../../data/presets.json';
     const sizeStatus = document.getElementById('size-status') as HTMLParagraphElement;
     const downloadLink = document.getElementById('download-link') as HTMLAnchorElement;
 
+    const cropCanvas = document.getElementById('crop-canvas') as HTMLCanvasElement;
+    const cropAspectLabel = document.getElementById('crop-aspect-label') as HTMLSpanElement;
+    const cropZoom = document.getElementById('crop-zoom') as HTMLInputElement;
+    const cropZoomVal = document.getElementById('crop-zoom-val') as HTMLSpanElement;
+    const cropOffsetX = document.getElementById('crop-offset-x') as HTMLInputElement;
+    const cropOffsetXVal = document.getElementById('crop-offset-x-val') as HTMLSpanElement;
+    const cropOffsetY = document.getElementById('crop-offset-y') as HTMLInputElement;
+    const cropOffsetYVal = document.getElementById('crop-offset-y-val') as HTMLSpanElement;
+    const cropReset = document.getElementById('crop-reset') as HTMLButtonElement;
+
     let currentFile: File | null = null;
+    let currentImg: HTMLImageElement | null = null;
     let currentOriginalUrl: string | null = null;
     let currentOutputUrl: string | null = null;
+    let processDebounceTimer: number | null = null;
 
     function getActiveConfig() {
       const selected =
@@ -594,6 +685,52 @@ import presets from '../../data/presets.json';
 
       const cfg = getActiveConfig();
       presetSpec.textContent = cfg.note;
+      cropAspectLabel.textContent = `${cfg.width} × ${cfg.height} px`;
+    }
+
+    function getCropOptions() {
+      return {
+        zoom: Number(cropZoom.value) || 1,
+        offsetX: Number(cropOffsetX.value) || 0,
+        offsetY: Number(cropOffsetY.value) || 0,
+      };
+    }
+
+    function syncCropReadouts() {
+      const crop = getCropOptions();
+      cropZoomVal.textContent = `${crop.zoom.toFixed(2)}×`;
+      cropOffsetXVal.textContent = `${crop.offsetX}%`;
+      cropOffsetYVal.textContent = `${crop.offsetY}%`;
+    }
+
+    function renderCropCanvas() {
+      if (!currentImg) return;
+      const cfg = getActiveConfig();
+      const targetW = Math.max(20, Math.round(cfg.width));
+      const targetH = Math.max(20, Math.round(cfg.height));
+
+      // Lock canvas pixel dimensions to preset aspect ratio (max 320px on longest side)
+      const maxDim = 320;
+      const scale = Math.min(maxDim / targetW, maxDim / targetH);
+      cropCanvas.width = Math.max(20, Math.round(targetW * scale));
+      cropCanvas.height = Math.max(20, Math.round(targetH * scale));
+      cropCanvas.style.aspectRatio = `${targetW} / ${targetH}`;
+
+      const ctx = cropCanvas.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+      drawCroppedImage(ctx, currentImg, cropCanvas.width, cropCanvas.height, getCropOptions());
+    }
+
+    function scheduleProcessing() {
+      if (processDebounceTimer !== null) {
+        window.clearTimeout(processDebounceTimer);
+      }
+      processDebounceTimer = window.setTimeout(() => {
+        processDebounceTimer = null;
+        runProcessing();
+      }, 150);
     }
 
     async function runProcessing() {
@@ -610,6 +747,7 @@ import presets from '../../data/presets.json';
           height: cfg.height,
           minKB: cfg.minKB,
           maxKB: cfg.maxKB,
+          crop: getCropOptions(),
           dopStrip: {
             enabled: dopToggle.checked,
             name: dopName.value,
@@ -663,6 +801,7 @@ import presets from '../../data/presets.json';
     presetSelect.addEventListener('change', () => {
       syncPresetInputs(presetSelect.value);
       updateUiVisibility();
+      renderCropCanvas();
       runProcessing();
     });
 
@@ -688,9 +827,70 @@ import presets from '../../data/presets.json';
     for (const el of [customWidth, customHeight, customMinKb, customMaxKb]) {
       el.addEventListener('input', () => {
         updateUiVisibility();
+        renderCropCanvas();
+        scheduleProcessing();
+      });
+    }
+
+    for (const el of [cropZoom, cropOffsetX, cropOffsetY]) {
+      el.addEventListener('input', () => {
+        syncCropReadouts();
+        renderCropCanvas();
+        scheduleProcessing();
+      });
+      el.addEventListener('change', () => {
+        syncCropReadouts();
+        renderCropCanvas();
         runProcessing();
       });
     }
+
+    cropReset.addEventListener('click', () => {
+      cropZoom.value = '1';
+      cropOffsetX.value = '0';
+      cropOffsetY.value = '0';
+      syncCropReadouts();
+      renderCropCanvas();
+      runProcessing();
+    });
+
+    // Allow pointer dragging directly on the crop canvas to adjust X/Y offsets
+    let isDraggingCrop = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragInitOffsetX = 0;
+    let dragInitOffsetY = 0;
+
+    cropCanvas.addEventListener('pointerdown', (e) => {
+      if (!currentImg) return;
+      isDraggingCrop = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragInitOffsetX = Number(cropOffsetX.value) || 0;
+      dragInitOffsetY = Number(cropOffsetY.value) || 0;
+      cropCanvas.setPointerCapture(e.pointerId);
+    });
+
+    cropCanvas.addEventListener('pointermove', (e) => {
+      if (!isDraggingCrop) return;
+      const rect = cropCanvas.getBoundingClientRect();
+      const dxPct = ((e.clientX - dragStartX) / Math.max(1, rect.width)) * 200;
+      const dyPct = ((e.clientY - dragStartY) / Math.max(1, rect.height)) * 200;
+      const nextX = Math.max(-100, Math.min(100, Math.round(dragInitOffsetX + dxPct)));
+      const nextY = Math.max(-100, Math.min(100, Math.round(dragInitOffsetY + dyPct)));
+      cropOffsetX.value = String(nextX);
+      cropOffsetY.value = String(nextY);
+      syncCropReadouts();
+      renderCropCanvas();
+    });
+
+    const endCropDrag = () => {
+      if (!isDraggingCrop) return;
+      isDraggingCrop = false;
+      runProcessing();
+    };
+    cropCanvas.addEventListener('pointerup', endCropDrag);
+    cropCanvas.addEventListener('pointercancel', endCropDrag);
 
     dopToggle.addEventListener('change', () => {
       updateUiVisibility();
@@ -703,10 +903,20 @@ import presets from '../../data/presets.json';
       });
     }
 
-    imageInput.addEventListener('change', () => {
+    imageInput.addEventListener('change', async () => {
       const file = imageInput.files?.[0] || null;
       if (!file) return;
       currentFile = file;
+      cropZoom.value = '1';
+      cropOffsetX.value = '0';
+      cropOffsetY.value = '0';
+      syncCropReadouts();
+      try {
+        currentImg = await loadImage(file);
+        renderCropCanvas();
+      } catch {
+        currentImg = null;
+      }
       runProcessing();
     });
 

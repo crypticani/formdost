@@ -1,8 +1,15 @@
+export interface CropOptions {
+  zoom: number;
+  offsetX: number;
+  offsetY: number;
+}
+
 export interface ResizeOptions {
   width: number;
   height: number;
   maxKB: number;
   minKB?: number;
+  crop?: CropOptions;
   dopStrip?: {
     enabled: boolean;
     name: string;
@@ -22,7 +29,7 @@ export interface ResizeResult {
   originalSizeKB: number;
 }
 
-function loadImage(file: File): Promise<HTMLImageElement> {
+export function loadImage(file: File): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const objectUrl = URL.createObjectURL(file);
     const img = new Image();
@@ -36,6 +43,40 @@ function loadImage(file: File): Promise<HTMLImageElement> {
     };
     img.src = objectUrl;
   });
+}
+
+/**
+ * Draw an image onto a target canvas region using cover-fit + zoom + X/Y pan
+ * so the subject is never stretched or distorted.
+ */
+export function drawCroppedImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  areaWidth: number,
+  areaHeight: number,
+  crop: CropOptions = { zoom: 1, offsetX: 0, offsetY: 0 },
+): void {
+  const zoom = Math.max(1, Math.min(2.5, crop.zoom || 1));
+  const normX = Math.max(-100, Math.min(100, crop.offsetX || 0)) / 100;
+  const normY = Math.max(-100, Math.min(100, crop.offsetY || 0)) / 100;
+
+  const baseScale = Math.max(
+    areaWidth / img.naturalWidth,
+    areaHeight / img.naturalHeight,
+  );
+  const scale = baseScale * zoom;
+  const drawWidth = img.naturalWidth * scale;
+  const drawHeight = img.naturalHeight * scale;
+
+  const maxPanX = Math.max(0, (drawWidth - areaWidth) / 2);
+  const maxPanY = Math.max(0, (drawHeight - areaHeight) / 2);
+
+  const drawX = (areaWidth - drawWidth) / 2 + normX * maxPanX;
+  const drawY = (areaHeight - drawHeight) / 2 + normY * maxPanY;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
 }
 
 function canvasToJpegBlob(
@@ -163,19 +204,14 @@ export async function processImage(
 
   const availableHeight = Math.max(10, targetHeight - estimatedStripHeight);
 
-  // Contain image inside available area while preserving aspect ratio
-  const scale = Math.min(
-    targetWidth / img.naturalWidth,
-    availableHeight / img.naturalHeight,
+  // Cover-fit + crop/pan image inside available area without distortion
+  drawCroppedImage(
+    ctx,
+    img,
+    targetWidth,
+    availableHeight,
+    options.crop ?? { zoom: 1, offsetX: 0, offsetY: 0 },
   );
-  const drawWidth = Math.round(img.naturalWidth * scale);
-  const drawHeight = Math.round(img.naturalHeight * scale);
-  const offsetX = Math.round((targetWidth - drawWidth) / 2);
-  const offsetY = Math.round((availableHeight - drawHeight) / 2);
-
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 
   // Redraw DOP strip on top to ensure crisp border over any edge pixels
   if (hasDop) {
