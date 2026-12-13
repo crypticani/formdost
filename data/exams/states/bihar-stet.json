@@ -1,0 +1,27 @@
+{
+  "id": "bihar-stet",
+  "title": "Bihar Secondary Teacher Eligibility Test (STET) 2027",
+  "conducting_body": "Bihar School Examination Board (BSEB)",
+  "category": "Teaching",
+  "state": "Bihar",
+  "vacancies": 0,
+  "qualification": "Graduate / Post Graduate with B.Ed. in relevant subject",
+  "age_limit": {
+    "min": 21,
+    "max": 37,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2026-12-10",
+    "apply_start": "2026-12-12",
+    "apply_end": "2027-01-08",
+    "exam_date": "2027-03-18"
+  },
+  "links": {
+    "official_notification_pdf": "https://secondary.biharboardonline.com/pdf/STET_2027_Notification.pdf",
+    "apply_online": "https://www.bsebstet.com/",
+    "official_portal": "https://biharboardonline.bihar.gov.in/"
+  },
+  "tags": ["Graduate", "Post Graduate", "B.Ed", "STET", "Teaching", "Bihar"],
+  "status": "active"
+}

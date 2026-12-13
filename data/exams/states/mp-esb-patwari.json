@@ -1,0 +1,27 @@
+{
+  "id": "mp-esb-patwari",
+  "title": "MP ESB Group-2 Sub Group-4 Patwari & Sahayak Samparikshak 2027",
+  "conducting_body": "Madhya Pradesh Employees Selection Board (MPESB)",
+  "category": "SSC",
+  "state": "Madhya Pradesh",
+  "vacancies": 3500,
+  "qualification": "Bachelor's Degree with CPCT / Computer proficiency",
+  "age_limit": {
+    "min": 18,
+    "max": 40,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2027-01-12",
+    "apply_start": "2027-01-16",
+    "apply_end": "2027-02-10",
+    "exam_date": "2027-04-05"
+  },
+  "links": {
+    "official_notification_pdf": "https://esb.mp.gov.in/e_default.html",
+    "apply_online": "https://esb.mponline.gov.in/",
+    "official_portal": "https://esb.mp.gov.in/"
+  },
+  "tags": ["Graduate", "Patwari", "MPESB", "Madhya Pradesh"],
+  "status": "upcoming"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "rpsc-ras",
+  "title": "RPSC Rajasthan State & Subordinate Services (RAS/RTS) 2026–27",
+  "conducting_body": "Rajasthan Public Service Commission (RPSC)",
+  "category": "State PSC",
+  "state": "Rajasthan",
+  "vacancies": 733,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 40,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-03",
+    "apply_start": "2026-12-07",
+    "apply_end": "2027-01-06",
+    "exam_date": "2027-03-21"
+  },
+  "links": {
+    "official_notification_pdf": "https://rpsc.rajasthan.gov.in/advertisements",
+    "apply_online": "https://sso.rajasthan.gov.in/",
+    "official_portal": "https://rpsc.rajasthan.gov.in/"
+  },
+  "tags": ["Graduate", "RPSC", "RAS", "State PSC", "Rajasthan"],
+  "status": "active"
+}

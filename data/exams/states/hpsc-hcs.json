@@ -1,0 +1,27 @@
+{
+  "id": "hpsc-hcs",
+  "title": "HPSC Haryana Civil Services (Executive Branch) & Allied Services 2027",
+  "conducting_body": "Haryana Public Service Commission (HPSC)",
+  "category": "State PSC",
+  "state": "Haryana",
+  "vacancies": 121,
+  "qualification": "Bachelor's Degree in Arts, Science, or Commerce",
+  "age_limit": {
+    "min": 21,
+    "max": 42,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-04",
+    "apply_start": "2026-12-08",
+    "apply_end": "2027-01-02",
+    "exam_date": "2027-03-07"
+  },
+  "links": {
+    "official_notification_pdf": "https://hpsc.gov.in/en-us/Instructions",
+    "apply_online": "https://regn.hpsc.gov.in/",
+    "official_portal": "https://hpsc.gov.in/"
+  },
+  "tags": ["Graduate", "HPSC", "HCS", "State PSC", "Haryana"],
+  "status": "active"
+}

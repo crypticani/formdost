@@ -1,0 +1,27 @@
+{
+  "id": "mpsc-rajyaseva",
+  "title": "MPSC Maharashtra Gazetted Civil Services (Rajyaseva) 2027",
+  "conducting_body": "Maharashtra Public Service Commission (MPSC)",
+  "category": "State PSC",
+  "state": "Maharashtra",
+  "vacancies": 524,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 19,
+    "max": 38,
+    "cutoff_date": "2027-04-01"
+  },
+  "dates": {
+    "notification": "2027-01-04",
+    "apply_start": "2027-01-06",
+    "apply_end": "2027-01-27",
+    "exam_date": "2027-04-25"
+  },
+  "links": {
+    "official_notification_pdf": "https://mpsc.gov.in/adv_notification",
+    "apply_online": "https://mpsconline.gov.in/",
+    "official_portal": "https://mpsc.gov.in/"
+  },
+  "tags": ["Graduate", "MPSC", "Rajyaseva", "State PSC", "Maharashtra"],
+  "status": "upcoming"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "bssc-inter-level",
+  "title": "BSSC 3rd Inter Level (10+2) Combined Competitive Exam 2027",
+  "conducting_body": "Bihar Staff Selection Commission (BSSC)",
+  "category": "SSC",
+  "state": "Bihar",
+  "vacancies": 12199,
+  "qualification": "12th Pass (Intermediate) or equivalent with typing/computer knowledge",
+  "age_limit": {
+    "min": 18,
+    "max": 37,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2027-01-10",
+    "apply_start": "2027-01-15",
+    "apply_end": "2027-02-18",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://bssc.bihar.gov.in/Advertisement/Inter_Level_2027.pdf",
+    "apply_online": "https://www.onlinebssc.com/",
+    "official_portal": "https://bssc.bihar.gov.in/"
+  },
+  "tags": ["12th Pass", "Intermediate", "BSSC", "Clerical", "Bihar"],
+  "status": "upcoming"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "csbc-bihar-police",
+  "title": "CSBC Bihar Police Constable Recruitment 2026–27",
+  "conducting_body": "Central Selection Board of Constable (CSBC)",
+  "category": "Defence",
+  "state": "Bihar",
+  "vacancies": 19838,
+  "qualification": "12th Pass (Intermediate) from a recognized Board",
+  "age_limit": {
+    "min": 18,
+    "max": 25,
+    "cutoff_date": "2026-08-01"
+  },
+  "dates": {
+    "notification": "2026-11-28",
+    "apply_start": "2026-12-01",
+    "apply_end": "2026-12-31",
+    "exam_date": "2027-03-14"
+  },
+  "links": {
+    "official_notification_pdf": "https://csbc.bihar.gov.in/Advt/Advt-01-2026-Constable.pdf",
+    "apply_online": "https://apply-csbc.com/",
+    "official_portal": "https://csbc.bihar.gov.in/"
+  },
+  "tags": ["12th Pass", "Police", "Constable", "CSBC", "Bihar"],
+  "status": "active"
+}

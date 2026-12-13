@@ -1,0 +1,27 @@
+{
+  "id": "tnpsc-group-2",
+  "title": "TNPSC Combined Civil Services Examination - II (Group 2 & 2A) 2026–27",
+  "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+  "category": "State PSC",
+  "state": "Tamil Nadu",
+  "vacancies": 2327,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 18,
+    "max": 32,
+    "cutoff_date": "2026-07-01"
+  },
+  "dates": {
+    "notification": "2026-11-26",
+    "apply_start": "2026-11-26",
+    "apply_end": "2026-12-25",
+    "exam_date": "2027-02-21"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.tnpsc.gov.in/English/Notification.aspx",
+    "apply_online": "https://apply.tnpscexams.in/",
+    "official_portal": "https://www.tnpsc.gov.in/"
+  },
+  "tags": ["Graduate", "TNPSC", "Group 2", "State PSC", "Tamil Nadu"],
+  "status": "active"
+}

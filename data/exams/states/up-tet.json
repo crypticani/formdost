@@ -1,0 +1,27 @@
+{
+  "id": "up-tet",
+  "title": "Uttar Pradesh Teacher Eligibility Test (UPTET) 2026–27",
+  "conducting_body": "UP Education Service Selection Commission (UPESSC)",
+  "category": "Teaching",
+  "state": "Uttar Pradesh",
+  "vacancies": 0,
+  "qualification": "Graduate with D.El.Ed. (BTC) or B.Ed.",
+  "age_limit": {
+    "min": 18,
+    "max": 60,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-08",
+    "apply_start": "2026-12-10",
+    "apply_end": "2027-01-05",
+    "exam_date": "2027-02-28"
+  },
+  "links": {
+    "official_notification_pdf": "https://updeled.gov.in/Default.aspx",
+    "apply_online": "https://updeled.gov.in/",
+    "official_portal": "https://updeled.gov.in/"
+  },
+  "tags": ["Graduate", "B.Ed", "D.El.Ed", "UPTET", "Teaching", "Uttar Pradesh"],
+  "status": "active"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "wbpsc-wbcs",
+  "title": "WBPSC West Bengal Civil Service (Executive) Exam 2027",
+  "conducting_body": "West Bengal Public Service Commission (WBPSC)",
+  "category": "State PSC",
+  "state": "West Bengal",
+  "vacancies": 280,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 36,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2027-01-18",
+    "apply_start": "2027-01-22",
+    "apply_end": "2027-02-16",
+    "exam_date": "2027-05-09"
+  },
+  "links": {
+    "official_notification_pdf": "https://psc.wb.gov.in/",
+    "apply_online": "https://psc.wb.gov.in/",
+    "official_portal": "https://psc.wb.gov.in/"
+  },
+  "tags": ["Graduate", "WBPSC", "WBCS", "State PSC", "West Bengal"],
+  "status": "upcoming"
+}

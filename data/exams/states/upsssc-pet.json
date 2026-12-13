@@ -1,0 +1,27 @@
+{
+  "id": "upsssc-pet",
+  "title": "UPSSSC Preliminary Eligibility Test (PET) 2027",
+  "conducting_body": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)",
+  "category": "SSC",
+  "state": "Uttar Pradesh",
+  "vacancies": 0,
+  "qualification": "10th Pass (High School) or equivalent",
+  "age_limit": {
+    "min": 18,
+    "max": 40,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2027-01-15",
+    "apply_start": "2027-01-18",
+    "apply_end": "2027-02-15",
+    "exam_date": "2027-04-25"
+  },
+  "links": {
+    "official_notification_pdf": "https://upsssc.gov.in/AllNotifications.aspx",
+    "apply_online": "https://upsssc.gov.in/",
+    "official_portal": "https://upsssc.gov.in/"
+  },
+  "tags": ["10th Pass", "12th Pass", "Graduate", "UPSSSC", "PET", "Uttar Pradesh"],
+  "status": "upcoming"
+}

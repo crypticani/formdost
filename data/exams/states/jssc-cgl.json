@@ -1,0 +1,27 @@
+{
+  "id": "jssc-cgl",
+  "title": "JSSC Jharkhand General Graduate Level Combined Competitive Exam (JGGLCCE) 2027",
+  "conducting_body": "Jharkhand Staff Selection Commission (JSSC)",
+  "category": "SSC",
+  "state": "Jharkhand",
+  "vacancies": 2025,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 35,
+    "cutoff_date": "2027-08-01"
+  },
+  "dates": {
+    "notification": "2027-01-12",
+    "apply_start": "2027-01-16",
+    "apply_end": "2027-02-15",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://jssc.nic.in/notices/advertisements",
+    "apply_online": "https://jssc.nic.in/",
+    "official_portal": "https://jssc.nic.in/"
+  },
+  "tags": ["Graduate", "JSSC", "CGL", "ASO", "Jharkhand"],
+  "status": "upcoming"
+}

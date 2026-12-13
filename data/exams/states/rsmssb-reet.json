@@ -1,0 +1,27 @@
+{
+  "id": "rsmssb-reet",
+  "title": "Rajasthan Eligibility Examination for Teachers (REET) 2026–27",
+  "conducting_body": "Board of Secondary Education Rajasthan (BSER) / RSSB",
+  "category": "Teaching",
+  "state": "Rajasthan",
+  "vacancies": 0,
+  "qualification": "12th Pass with D.El.Ed. (Level 1) / Graduate with B.Ed. (Level 2)",
+  "age_limit": {
+    "min": 18,
+    "max": 40,
+    "cutoff_date": "2027-01-01"
+  },
+  "dates": {
+    "notification": "2026-12-10",
+    "apply_start": "2026-12-14",
+    "apply_end": "2027-01-15",
+    "exam_date": "2027-02-27"
+  },
+  "links": {
+    "official_notification_pdf": "https://rajeduboard.rajasthan.gov.in/",
+    "apply_online": "https://rssb.rajasthan.gov.in/",
+    "official_portal": "https://rajeduboard.rajasthan.gov.in/"
+  },
+  "tags": ["12th Pass", "Graduate", "B.Ed", "D.El.Ed", "REET", "Teaching", "Rajasthan"],
+  "status": "active"
+}

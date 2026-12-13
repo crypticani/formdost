@@ -74,17 +74,28 @@ export const PendingExamSchema = ExamSchema.extend({
   }),
 });
 
-function validateDirectory(dirPath, schema, labelPrefix, seenIds) {
-  const files = fs
-    .readdirSync(dirPath)
-    .filter((file) => file.endsWith('.json'))
-    .sort();
+function collectJsonFiles(dirPath, excludeDirNames = new Set()) {
+  const results = [];
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (excludeDirNames.has(entry.name)) continue;
+      results.push(...collectJsonFiles(path.join(dirPath, entry.name), excludeDirNames));
+    } else if (entry.isFile() && entry.name.endsWith('.json')) {
+      results.push(path.join(dirPath, entry.name));
+    }
+  }
+  return results.sort();
+}
+
+function validateDirectory(dirPath, schema, labelPrefix, seenIds, excludeDirNames = new Set()) {
+  const files = collectJsonFiles(dirPath, excludeDirNames);
 
   let hasErrors = false;
 
-  for (const file of files) {
-    const filePath = path.join(dirPath, file);
-    const displayName = labelPrefix ? `${labelPrefix}/${file}` : file;
+  for (const filePath of files) {
+    const relPath = path.relative(dirPath, filePath);
+    const displayName = labelPrefix ? `${labelPrefix}/${relPath}` : relPath;
 
     let raw;
     try {
@@ -134,7 +145,7 @@ function validateExams() {
   }
 
   const seenIds = new Set();
-  const mainResult = validateDirectory(EXAMS_DIR, ExamSchema, '', seenIds);
+  const mainResult = validateDirectory(EXAMS_DIR, ExamSchema, '', seenIds, new Set(['pending']));
 
   if (mainResult.count === 0) {
     console.error(`Error: No .json files found in ${EXAMS_DIR}`);

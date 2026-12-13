@@ -1,0 +1,27 @@
+{
+  "id": "bpsc-integrated-cce",
+  "title": "BPSC 72nd Integrated Combined Competitive Examination (CCE) 2026–27",
+  "conducting_body": "Bihar Public Service Commission (BPSC)",
+  "category": "State PSC",
+  "state": "Bihar",
+  "vacancies": 1957,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 20,
+    "max": 37,
+    "cutoff_date": "2026-08-01"
+  },
+  "dates": {
+    "notification": "2026-12-01",
+    "apply_start": "2026-12-05",
+    "apply_end": "2026-12-30",
+    "exam_date": "2027-02-28"
+  },
+  "links": {
+    "official_notification_pdf": "https://www.bpsc.bih.nic.in/Advt/NB-2026-12-01-01.pdf",
+    "apply_online": "https://onlinebpsc.bihar.gov.in/",
+    "official_portal": "https://www.bpsc.bih.nic.in/"
+  },
+  "tags": ["Graduate", "BPSC", "State PSC", "Bihar", "CCE"],
+  "status": "active"
+}

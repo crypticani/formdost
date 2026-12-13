@@ -41,15 +41,25 @@ interface CalendarExamPayload {
   };
 }
 
+function collectExamFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (entry.name === 'pending') continue;
+      results.push(...collectExamFiles(path.join(dir, entry.name)));
+    } else if (entry.isFile() && entry.name.endsWith('.json')) {
+      results.push(path.join(dir, entry.name));
+    }
+  }
+  return results.sort();
+}
+
 const examsDir = path.resolve(process.cwd(), 'data/exams');
-const examFiles = fs
-  .readdirSync(examsDir)
-  .filter((file) => file.endsWith('.json'))
-  .sort();
+const examFiles = collectExamFiles(examsDir);
 
 const exams: CalendarExamPayload[] = examFiles
-  .map((file) => {
-    const raw = fs.readFileSync(path.join(examsDir, file), 'utf-8');
+  .map((filePath) => {
+    const raw = fs.readFileSync(filePath, 'utf-8');
     return JSON.parse(raw) as Exam;
   })
   .filter((exam): exam is Exam & { status: 'active' | 'upcoming' } =>

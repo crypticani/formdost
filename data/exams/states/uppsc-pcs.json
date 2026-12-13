@@ -1,0 +1,27 @@
+{
+  "id": "uppsc-pcs",
+  "title": "UPPSC Combined State / Upper Subordinate Services (PCS) 2027",
+  "conducting_body": "Uttar Pradesh Public Service Commission (UPPSC)",
+  "category": "State PSC",
+  "state": "Uttar Pradesh",
+  "vacancies": 520,
+  "qualification": "Bachelor's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 40,
+    "cutoff_date": "2027-07-01"
+  },
+  "dates": {
+    "notification": "2027-02-20",
+    "apply_start": "2027-02-20",
+    "apply_end": "2027-03-22",
+    "exam_date": "2027-06-20"
+  },
+  "links": {
+    "official_notification_pdf": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
+    "apply_online": "https://uppsc.up.nic.in/",
+    "official_portal": "https://uppsc.up.nic.in/"
+  },
+  "tags": ["Graduate", "UPPSC", "PCS", "State PSC", "Uttar Pradesh"],
+  "status": "upcoming"
+}

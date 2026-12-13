@@ -1,0 +1,27 @@
+{
+  "id": "kpsc-kas",
+  "title": "KPSC Gazetted Probationers (KAS) Examination 2027",
+  "conducting_body": "Karnataka Public Service Commission (KPSC)",
+  "category": "State PSC",
+  "state": "Karnataka",
+  "vacancies": 384,
+  "qualification": "Bachelor's Degree or Master's Degree from a recognized University",
+  "age_limit": {
+    "min": 21,
+    "max": 35,
+    "cutoff_date": "2027-02-15"
+  },
+  "dates": {
+    "notification": "2027-01-15",
+    "apply_start": "2027-01-18",
+    "apply_end": "2027-02-15",
+    "exam_date": "2027-05-02"
+  },
+  "links": {
+    "official_notification_pdf": "https://kpsc.kar.nic.in/",
+    "apply_online": "https://kpsconline.karnataka.gov.in/",
+    "official_portal": "https://kpsc.kar.nic.in/"
+  },
+  "tags": ["Graduate", "KPSC", "KAS", "State PSC", "Karnataka"],
+  "status": "upcoming"
+}
