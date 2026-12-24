@@ -22,6 +22,12 @@
     "apply_online": "https://ssc.gov.in/login",
     "official_portal": "https://ssc.gov.in/"
   },
-  "tags": ["10th Pass", "Constable", "CAPF", "GD", "SSC"],
-  "status": "active"
+  "tags": [
+    "10th Pass",
+    "Constable",
+    "CAPF",
+    "GD",
+    "SSC"
+  ],
+  "status": "archived"
 }
