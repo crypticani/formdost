@@ -22,6 +22,11 @@
     "apply_online": "https://ibpsonline.ibps.in/sbipo26/",
     "official_portal": "https://sbi.co.in/web/careers"
   },
-  "tags": ["Graduate", "Banking", "SBI PO", "Probationary Officer"],
-  "status": "active"
+  "tags": [
+    "Graduate",
+    "Banking",
+    "SBI PO",
+    "Probationary Officer"
+  ],
+  "status": "archived"
 }
