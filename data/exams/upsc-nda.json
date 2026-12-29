@@ -22,6 +22,14 @@
     "apply_online": "https://upsconline.nic.in/",
     "official_portal": "https://upsc.gov.in/"
   },
-  "tags": ["12th Pass", "Defence", "NDA", "UPSC", "Army", "Navy", "Air Force"],
-  "status": "active"
+  "tags": [
+    "12th Pass",
+    "Defence",
+    "NDA",
+    "UPSC",
+    "Army",
+    "Navy",
+    "Air Force"
+  ],
+  "status": "archived"
 }

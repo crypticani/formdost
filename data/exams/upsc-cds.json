@@ -22,6 +22,14 @@
     "apply_online": "https://upsconline.nic.in/",
     "official_portal": "https://upsc.gov.in/"
   },
-  "tags": ["Graduate", "B.Tech", "Defence", "CDS", "IMA", "OTA", "UPSC"],
-  "status": "active"
+  "tags": [
+    "Graduate",
+    "B.Tech",
+    "Defence",
+    "CDS",
+    "IMA",
+    "OTA",
+    "UPSC"
+  ],
+  "status": "archived"
 }
