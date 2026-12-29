@@ -22,6 +22,12 @@
     "apply_online": "https://agnipathvayu.cdac.in/",
     "official_portal": "https://indianairforce.nic.in/"
   },
-  "tags": ["12th Pass", "Diploma", "Agniveer", "Air Force", "Defence"],
-  "status": "active"
+  "tags": [
+    "12th Pass",
+    "Diploma",
+    "Agniveer",
+    "Air Force",
+    "Defence"
+  ],
+  "status": "archived"
 }
