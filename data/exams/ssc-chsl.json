@@ -22,6 +22,11 @@
     "apply_online": "https://ssc.gov.in/login",
     "official_portal": "https://ssc.gov.in/"
   },
-  "tags": ["12th Pass", "LDC", "DEO", "SSC CHSL"],
-  "status": "active"
+  "tags": [
+    "12th Pass",
+    "LDC",
+    "DEO",
+    "SSC CHSL"
+  ],
+  "status": "archived"
 }
