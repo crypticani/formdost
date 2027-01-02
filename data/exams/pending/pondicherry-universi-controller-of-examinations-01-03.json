@@ -1,0 +1,26 @@
+{
+  "id": "pondicherry-universi-controller-of-examinations-01-03",
+  "title": "Pondicherry University — Controller of Examinations",
+  "conducting_body": "Pondicherry University",
+  "category": "PSU",
+  "state": "All India",
+  "vacancies": 0,
+  "qualification": "As per official notification",
+  "age_limit": {
+    "min": 18,
+    "max": 35,
+    "cutoff_date": "2027-01-03"
+  },
+  "dates": {
+    "notification": "2027-01-03",
+    "apply_start": "2027-01-03",
+    "apply_end": "TBA",
+    "exam_date": "TBA"
+  },
+  "links": {
+    "official_notification_pdf": "https://ncsdocsstorage.blob.core.windows.net/ncsdocsstorage/common%2Fclassifieds%2Fclassified_1798624310189.pdf?sv=2023-11-03&spr=https&st=2026-12-30T09%3A46%3A50Z&se=2028-12-30T09%3A51%3A50Z&sr=b&sp=r&sig=jXl94%2B1gtcmCLHfK%2Bu3tOJp2giBUF3lRD6sKOALnAbs%3D",
+    "apply_online": "https://ncsdocsstorage.blob.core.windows.net/ncsdocsstorage/common%2Fclassifieds%2Fclassified_1798624310189.pdf?sv=2023-11-03&spr=https&st=2026-12-30T09%3A46%3A50Z&se=2028-12-30T09%3A51%3A50Z&sr=b&sp=r&sig=jXl94%2B1gtcmCLHfK%2Bu3tOJp2giBUF3lRD6sKOALnAbs%3D",
+    "official_portal": "https://ncs.gov.in/"
+  },
+  "status": "active"
+}
